@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buscador de ofertas · Passeios de barco em Búzios e Arraial do Cabo</title>
+<meta name="claude:search" content="Buscador de ofertas de passeios de barco, escuna e lancha em Búzios e Arraial do Cabo em janeiro. Escolha destino, tipo e datas para abrir buscas prontas em vários sites de viagens, copiar uma mensagem de orçamento e comparar preços por pessoa numa tabela. Visual claro em tons de azul-mar, com cartões e botões.">
 <style>
 :root{--bg:#f4f8fa;--card:#fff;--ink:#12303b;--mut:#5d7480;--br:#d9e5ea;--acc:#0a7ea4;--acc2:#06586f;--ok:#1b8a5a;--warn:#b7791f}
 *{box-sizing:border-box}
@@ -107,7 +108,7 @@ textarea{min-height:130px;resize:vertical}
     <div><label>Duração (horas)</label><input id="o-dur" type="number" min="0" step="0.5"></div>
     <div><label>Link</label><input id="o-link" placeholder="https://"></div>
   </div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="add">Adicionar</button><button class="btn sec" id="csv">Exportar CSV</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="add">Adicionar</button><button class="btn sec" id="csv">Copiar tabela (CSV)</button></div>
   <div class="wrap" style="margin-top:12px"><table><thead><tr><th>Passeio</th><th>Destino</th><th>Horas</th><th>Preço</th><th>Por pessoa</th><th>Link</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
   <p class="note" id="vazio">Nenhuma oferta anotada ainda.</p>
 </section>
@@ -202,7 +203,7 @@ $('#pax').addEventListener('input',draw);
 $('#csv').onclick=()=>{
   const pax=+$('#pax').value||1;
   const csv='Passeio;Destino;Horas;Preço;Cobrança;Por pessoa;Link\n'+L.map(o=>[o.nome,o.dest,o.dur,o.preco,o.modo==='pp'?'por pessoa':'total',(o.modo==='pp'?o.preco:o.preco/pax).toFixed(2),o.link].join(';')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ofertas-passeios.csv';a.click();
+  navigator.clipboard.writeText(csv).then(()=>{$('#csv').textContent='Copiado!';setTimeout(()=>$('#csv').textContent='Copiar tabela (CSV)',2000)},()=>{});
 };
 render();draw();
 </script>
