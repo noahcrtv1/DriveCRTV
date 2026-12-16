@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador de ofertas · Passeios de barco em Búzios e Arraial do Cabo</title>
+<style>
+:root{--bg:#f4f8fa;--card:#fff;--ink:#12303b;--mut:#5d7480;--br:#d9e5ea;--acc:#0a7ea4;--acc2:#06586f;--ok:#1b8a5a;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#06586f,#0a9bc4);color:#fff;padding:28px 20px 56px}
+header h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;opacity:.9}
+main{max-width:1000px;margin:-36px auto 40px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{font-size:1.15rem;margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin-bottom:4px}
+select,input,textarea{width:100%;padding:9px 10px;border:1px solid var(--br);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--br);border-radius:99px;cursor:pointer;background:#fff;font-size:.9rem;user-select:none}
+.chip input{width:auto;margin:0}
+.chip:has(input:checked){background:#e3f4fa;border-color:var(--acc);color:var(--acc2);font-weight:600}
+.sites{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.site{display:block;padding:12px 14px;border:1px solid var(--br);border-radius:10px;text-decoration:none;color:inherit;background:#fbfdfe}
+.site:hover{border-color:var(--acc);background:#f0fafd}
+.site b{display:block;color:var(--acc2)}
+.site span{font-size:.82rem;color:var(--mut)}
+.dest-title{margin:16px 0 8px;font-size:.95rem;color:var(--acc2);font-weight:700}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.sec{background:#e8f1f5;color:var(--acc2)}
+.btn.del{background:none;color:#b3261e;padding:4px 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.tour{border:1px solid var(--br);border-radius:10px;padding:12px 14px}
+.tour h3{margin:0 0 2px;font-size:1rem}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;background:#e3f4fa;color:var(--acc2);margin-right:4px}
+.note{font-size:.85rem;color:var(--mut)}
+.warn{background:#fff8e6;border:1px solid #f0d78c;color:#6b4e08;border-radius:10px;padding:10px 14px;font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--br);vertical-align:top}
+th{font-size:.75rem;color:var(--mut);text-transform:uppercase}
+.best td{background:#eaf7f0}
+.best .pp{color:var(--ok);font-weight:700}
+.wrap{overflow-x:auto}
+textarea{min-height:130px;resize:vertical}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚓ Buscador de ofertas — passeios de barco e lancha</h1>
+  <p>Búzios e Arraial do Cabo · janeiro · busca em vários sites de uma vez</p>
+</header>
+<main>
+
+<section class="card">
+  <h2>1. O que você procura</h2>
+  <div class="grid">
+    <div><label>Destino</label>
+      <div class="chips" id="dest">
+        <label class="chip"><input type="checkbox" value="buzios" checked> Búzios</label>
+        <label class="chip"><input type="checkbox" value="arraial" checked> Arraial do Cabo</label>
+      </div></div>
+    <div><label>Tipo de passeio</label>
+      <div class="chips" id="tipo">
+        <label class="chip"><input type="checkbox" value="barco" checked> Barco / escuna</label>
+        <label class="chip"><input type="checkbox" value="lancha" checked> Lancha</label>
+        <label class="chip"><input type="checkbox" value="privado"> Privativo</label>
+        <label class="chip"><input type="checkbox" value="catamara"> Catamarã</label>
+      </div></div>
+  </div>
+  <div class="grid" style="margin-top:12px">
+    <div><label>Data de ida</label><input type="date" id="d1"></div>
+    <div><label>Data de volta (opcional)</label><input type="date" id="d2"></div>
+    <div><label>Pessoas</label><input type="number" id="pax" min="1" value="2"></div>
+    <div><label>Orçamento máx. por pessoa (R$)</label><input type="number" id="orc" min="0" placeholder="opcional"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Pesquisar agora</h2>
+  <p class="note" style="margin-top:0">Cada botão abre a busca já pronta no site, com seus filtros. Os preços aparecem lá — abra vários e compare.</p>
+  <div id="sites"></div>
+</section>
+
+<section class="card">
+  <h2>3. Pedir orçamento (lanchas e barcos privativos)</h2>
+  <p class="note" style="margin-top:0">Muitas lanchas só têm preço por WhatsApp/Instagram. Copie a mensagem e mande para vários de uma vez.</p>
+  <textarea id="msg" readonly></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" id="copy">Copiar mensagem</button><span class="note" id="copied"></span></div>
+</section>
+
+<section class="card">
+  <h2>4. Passeios clássicos da região (para saber o que pesquisar)</h2>
+  <div class="warn" style="margin-bottom:12px">Faixas de preço são <b>estimativas de referência</b> (alta temporada costuma ficar no topo da faixa) — não são ofertas ao vivo. Confirme sempre no site/operadora.</div>
+  <div class="grid" id="tours"></div>
+</section>
+
+<section class="card">
+  <h2>5. Minhas ofertas encontradas (comparador)</h2>
+  <p class="note" style="margin-top:0">Anote o que achou; a tabela ordena pelo menor preço por pessoa. Fica salvo neste navegador.</p>
+  <div class="grid">
+    <div><label>Passeio / operadora</label><input id="o-nome" placeholder="Ex.: Escuna Tri Tri — Búzios"></div>
+    <div><label>Destino</label><select id="o-dest"><option>Búzios</option><option>Arraial do Cabo</option></select></div>
+    <div><label>Preço total (R$)</label><input id="o-preco" type="number" min="0" step="0.01"></div>
+    <div><label>Cobrança</label><select id="o-modo"><option value="pp">por pessoa</option><option value="tot">total do grupo (lancha)</option></select></div>
+    <div><label>Duração (horas)</label><input id="o-dur" type="number" min="0" step="0.5"></div>
+    <div><label>Link</label><input id="o-link" placeholder="https://"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="add">Adicionar</button><button class="btn sec" id="csv">Exportar CSV</button></div>
+  <div class="wrap" style="margin-top:12px"><table><thead><tr><th>Passeio</th><th>Destino</th><th>Horas</th><th>Preço</th><th>Por pessoa</th><th>Link</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+  <p class="note" id="vazio">Nenhuma oferta anotada ainda.</p>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const enc=encodeURIComponent;
+const DEST={buzios:{nome:'Búzios',full:'Armação dos Búzios RJ'},arraial:{nome:'Arraial do Cabo',full:'Arraial do Cabo RJ'}};
+const TIPO={barco:'passeio de barco',lancha:'passeio de lancha',privado:'passeio de lancha privativo',catamara:'passeio de catamarã'};
+
+// Janeiro do próximo ano (ou do ano corrente, se ainda estamos em janeiro)
+const now=new Date(), ano=now.getMonth()===0?now.getFullYear():now.getFullYear()+(now.getMonth()>0?1:0);
+$('#d1').min=$('#d2').min=`${ano}-01-01`; $('#d1').max=$('#d2').max=`${ano}-01-31`;
+$('#d1').value=`${ano}-01-10`;
+
+const SITES=[
+ {n:'Google',d:'Busca geral + preços',u:q=>`https://www.google.com/search?q=${enc(q.txt+' preço janeiro '+q.ano)}`},
+ {n:'GetYourGuide',d:'Passeios com cancelamento grátis',u:q=>`https://www.getyourguide.com.br/s/?q=${enc(q.txt)}`},
+ {n:'Viator',d:'Tours e atividades (TripAdvisor)',u:q=>`https://www.viator.com/pt-BR/searchResults/all?text=${enc(q.txt)}`},
+ {n:'Civitatis',d:'Excursões em português',u:q=>`https://www.civitatis.com/br/buscar/?q=${enc(q.txt)}`},
+ {n:'TripAdvisor',d:'Avaliações reais',u:q=>`https://www.tripadvisor.com.br/Search?q=${enc(q.txt)}`},
+ {n:'Google Maps',d:'Operadoras e cais próximos',u:q=>`https://www.google.com/maps/search/${enc(q.txt)}`},
+ {n:'Hurb · Decolar · Booking',d:'Pacotes e ingressos em OTAs',u:q=>`https://www.google.com/search?q=${enc(q.txt+' (site:hurb.com OR site:decolar.com OR site:booking.com)')}`},
+ {n:'Instagram',d:'Lanchas e escunas com preço no perfil',u:q=>`https://www.google.com/search?q=${enc(q.txt+' site:instagram.com')}`},
+ {n:'Promoções e cupons',d:'Peixe Urbano, Cuponomia, Groupon',u:q=>`https://www.google.com/search?q=${enc(q.txt+' promoção desconto cupom (site:peixeurbano.com.br OR site:cuponomia.com.br OR site:groupon.com.br)')}`},
+ {n:'Preço mais baixo (Google)',d:'Ofertas e “a partir de R$”',u:q=>`https://www.google.com/search?q=${enc(q.txt+' "a partir de R$" '+(q.orc?'até R$ '+q.orc:''))}`},
+];
+
+function state(){
+  return {dests:$$('#dest input:checked').map(i=>i.value),tipos:$$('#tipo input:checked').map(i=>i.value),
+    d1:$('#d1').value,d2:$('#d2').value,pax:+$('#pax').value||1,orc:$('#orc').value};
+}
+const fmtD=s=>s?s.split('-').reverse().join('/'):'';
+
+function render(){
+  const s=state(); const box=$('#sites'); box.innerHTML='';
+  if(!s.dests.length||!s.tipos.length){box.innerHTML='<p class="note">Marque ao menos um destino e um tipo de passeio.</p>';}
+  s.dests.forEach(dk=>{
+    const D=DEST[dk]; const h=document.createElement('div'); h.className='dest-title'; h.textContent='📍 '+D.nome; box.appendChild(h);
+    const g=document.createElement('div'); g.className='sites';
+    const termos=[...new Set(s.tipos.map(t=>TIPO[t]))];
+    // um termo combinado cobre todos os tipos marcados
+    const txt=(termos.length>1?termos.join(' OU '):termos[0])+' '+D.nome;
+    SITES.forEach(S=>{
+      const a=document.createElement('a'); a.className='site'; a.target='_blank'; a.rel='noopener';
+      a.href=S.u({txt:txt.replace(' OU ',' | '),ano,orc:s.orc});
+      a.innerHTML=`<b>${S.n} ↗</b><span>${S.d}</span>`; g.appendChild(a);
+    });
+    box.appendChild(g);
+  });
+  // mensagem de orçamento
+  const dd=s.dests.map(d=>DEST[d].nome).join(' ou ')||'Búzios/Arraial do Cabo';
+  const tt=s.tipos.map(t=>TIPO[t].replace('passeio de ','')).join(' / ')||'barco/lancha';
+  const datas=s.d1?(s.d2?`de ${fmtD(s.d1)} a ${fmtD(s.d2)}`:`no dia ${fmtD(s.d1)}`):'em janeiro';
+  $('#msg').value=`Olá! Tudo bem? Gostaria de um orçamento para passeio de ${tt} em ${dd}, ${datas}, para ${s.pax} pessoa${s.pax>1?'s':''}.\n\nPoderia informar:\n• Valor (por pessoa ou total da embarcação)\n• Duração e roteiro (paradas para mergulho/praias)\n• Horários de saída e local de embarque\n• O que está incluso (bebidas, equipamento de snorkel, taxas)\n• Formas de pagamento e política de cancelamento\n\nObrigado!`;
+}
+document.addEventListener('input',render); document.addEventListener('change',render);
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').value);$('#copied').textContent='Copiado!';}catch{$('#msg').select();document.execCommand('copy');$('#copied').textContent='Copiado!';}setTimeout(()=>$('#copied').textContent='',2000)};
+
+const TOURS=[
+ {d:'Búzios',t:'Escuna / barco das praias',tags:['barco','coletivo'],h:'2h30–3h30',p:'R$ 60–150 por pessoa',x:'Roteiro clássico: Ilha Feia, Ilha Branca, Praia da Azeda/Azedinha, Ossos e paradas para banho. Saídas do Cais da Praia dos Ossos / Orla Bardot.'},
+ {d:'Búzios',t:'Lancha com paradas (compartilhada)',tags:['lancha','coletivo'],h:'2–3h',p:'R$ 120–300 por pessoa',x:'Mais rápida que a escuna; visita Tartaruga, Ferradurinha, João Fernandes e Brava.'},
+ {d:'Búzios',t:'Lancha privativa',tags:['lancha','privativo'],h:'por hora / 4h',p:'R$ 800–3.000 por hora (varia por tamanho)',x:'Vale a pena dividindo entre 6–12 pessoas. Em janeiro reserve com antecedência; costuma ter pacote mínimo.'},
+ {d:'Búzios',t:'Passeio de pôr do sol',tags:['barco','escuna'],h:'~2h',p:'R$ 100–250 por pessoa',x:'Muitos incluem bebida/música; compare o que está incluso.'},
+ {d:'Arraial do Cabo',t:'Passeio de barco às praias (Prainhas do Pontal + Ilha do Farol)',tags:['barco','coletivo'],h:'2h30–3h',p:'R$ 100–220 por pessoa',x:'Saída do Cais de Arraial. Água cristalina; snorkel geralmente incluso. Gruta Azul costuma ser em passeio à parte.'},
+ {d:'Arraial do Cabo',t:'Passeio de barco à Ilha do Cabo Frio / Praia do Forno',tags:['barco'],h:'3–4h',p:'R$ 120–250 por pessoa',x:'Mais longo, inclui Praia do Forno e paradas para mergulho livre.'},
+ {d:'Arraial do Cabo',t:'Lancha privativa / rápida',tags:['lancha','privativo'],h:'por hora / 4h',p:'R$ 700–2.500 por hora',x:'Boa para chegar cedo às praias mais disputadas, antes da lotação.'},
+ {d:'Arraial do Cabo',t:'Passeio de catamarã / veleiro',tags:['catamarã','coletivo'],h:'2–3h',p:'R$ 150–350 por pessoa',x:'Mais confortável e com bar a bordo; menos lotado que escunas.'},
+];
+$('#tours').innerHTML=TOURS.map(t=>`<div class="tour"><h3>${t.t}</h3><div style="margin:2px 0 6px"><span class="tag">${t.d}</span>${t.tags.map(g=>`<span class="tag">${g}</span>`).join('')}</div><div><b>${t.p}</b> · ${t.h}</div><div class="note">${t.x}</div></div>`).join('');
+
+// comparador
+const KEY='ofertas-barco-v1';
+let L=JSON.parse(localStorage.getItem(KEY)||'[]');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(L));
+function draw(){
+  const pax=+$('#pax').value||1;
+  const rows=L.map((o,i)=>({...o,i,pp:o.modo==='pp'?o.preco:o.preco/pax})).sort((a,b)=>a.pp-b.pp);
+  $('#vazio').style.display=rows.length?'none':'block';
+  $('#lista').innerHTML=rows.map((o,k)=>`<tr class="${k===0?'best':''}"><td>${o.nome.replace(/</g,'&lt;')}</td><td>${o.dest}</td><td>${o.dur||'—'}</td><td>${brl(o.preco)}${o.modo==='tot'?' <span class="note">(total)</span>':''}</td><td class="pp">${brl(o.pp)}${o.modo==='tot'?` <span class="note">÷ ${pax}</span>`:''}</td><td>${/^https?:\/\//.test(o.link)?`<a href="${o.link}" target="_blank" rel="noopener">abrir</a>`:'—'}</td><td><button class="btn del" data-i="${o.i}">✕</button></td></tr>`).join('');
+}
+$('#add').onclick=()=>{
+  const nome=$('#o-nome').value.trim(), preco=parseFloat($('#o-preco').value);
+  if(!nome||!(preco>=0)){alert('Informe o nome e o preço.');return}
+  L.push({nome,dest:$('#o-dest').value,preco,modo:$('#o-modo').value,dur:$('#o-dur').value,link:$('#o-link').value.trim()});
+  save();['o-nome','o-preco','o-dur','o-link'].forEach(i=>$('#'+i).value='');draw();
+};
+$('#lista').onclick=e=>{const b=e.target.closest('[data-i]');if(b){L.splice(+b.dataset.i,1);save();draw()}};
+$('#pax').addEventListener('input',draw);
+$('#csv').onclick=()=>{
+  const pax=+$('#pax').value||1;
+  const csv='Passeio;Destino;Horas;Preço;Cobrança;Por pessoa;Link\n'+L.map(o=>[o.nome,o.dest,o.dur,o.preco,o.modo==='pp'?'por pessoa':'total',(o.modo==='pp'?o.preco:o.preco/pax).toFixed(2),o.link].join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ofertas-passeios.csv';a.click();
+};
+render();draw();
+</script>
+</body>
+</html>
