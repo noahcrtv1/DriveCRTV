@@ -4,3 +4,5 @@ CLAUDE.md
 
 # Pacote pago do ProfitizeBuild (licença: não redistribuir)
 instante-kromo/arquivos/
+instante-kromo/*
+!instante-kromo/dist/

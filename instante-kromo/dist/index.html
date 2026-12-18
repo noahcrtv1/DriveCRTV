@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Instante Foto e Filme · Sumaré e região</title>
+  <meta name="claude:search" content="Site de uma fotógrafa e filmmaker documental. Página única com abertura animada pela lente de uma câmera, serviços, galeria, ensaios e contato por WhatsApp. Visual elegante em off-white, preto e dourado, com títulos em serifa. Também chamado de portfólio ou landing page de fotografia.">
+  <meta name="description" content="Fotografia, filmes e cobertura de stories de forma documental e espontânea. Ensaios de gestantes, mulheres e famílias, eventos sociais e corporativos em Sumaré, Paulínia, Hortolândia, Campinas e região.">
+  <meta name="theme-color" content="#131211">
+  <!-- prévia do link quando alguém compartilha (WhatsApp, redes): ao publicar, acrescente og:image e og:url com o
+       endereço completo do site (uma imagem 1200 × 630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Instante Foto e Filme">
+  <meta property="og:title" content="Instante Foto e Filme">
+  <meta property="og:description" content="Registros documentais, espontâneos e cheios de significado. Sumaré e região.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. A abertura liga aqui, antes de qualquer arquivo: a tela é o fundo escuro
+       com a marca no meio (os dois estão neste arquivo). Se o JS não subir em 4 s, a página aparece pronta.
+       ?tema=ciano, ?tema=verde ou ?tema=magenta troca a paleta; ?pronto abre sem a abertura; ?lente mostra onde o site
+       acha que está o vidro da lente no retrato (para acertar a posição ao trocar a foto). -->
+  <script>
+    (function () {
+      var r = document.documentElement, q = location.search;
+      r.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var t = (q.match(/[?&]tema=([a-z]+)/) || [])[1];
+      if (t === 'ciano' || t === 'verde' || t === 'magenta') r.classList.add('tema-' + t);
+      if (/[?&]lente\b/.test(q)) r.classList.add('mostra-lente');
+      var pronto = /[?&]pronto\b/.test(q) || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura');
+        setTimeout(function () { if (!window.__instante) r.classList.remove('abertura'); }, 4000);
+      }
+    })();
+  </script>
+  <style>html{background:#090707}html:not(.abertura){background:#e6e0d7}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.abre{z-index:80;background:#090707;place-items:center;display:none;position:fixed;inset:0;overflow:hidden}.abertura .abre{display:grid}.abre__marca{width:52px;height:52px;position:relative}.abre__marca svg{width:100%;height:100%;position:absolute;inset:0}.abre__vazia{fill:#3a3536}.abre__cheia{fill:#f6f3ee;clip-path:inset(calc((1 - var(--carga,0)) * 100%) 0 0 0)}.abre__ponto{fill:#f01810;opacity:0}.abre__num{letter-spacing:.2em;color:#6d6767;font:500 10px/1 ui-monospace,Menlo,monospace;position:absolute;top:calc(50% + 44px);left:50%;transform:translate(-50%)}.abertura main,.abertura .nav,.abertura .menu{visibility:hidden}.abertura.abertura-viva main,.abertura.abertura-viva .nav{visibility:visible}</style>
+  <link rel="preload" as="image" href="./img/retrato.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./img/foto-campea.webp">
+  <script type="module" crossorigin src="./assets/index-C_zHWkMr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-2DZ2w2Gy.css">
+</head>
+<body>
+  <!-- o símbolo da marca e a assinatura, desenhados uma vez e chamados com <use> onde aparecem -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="marca-k" viewBox="0 0 48 48">
+      <path fill-rule="evenodd" d="M22 4a18 18 0 1 0 0 36a18 18 0 0 0 0-36zm0 5a13 13 0 1 1 0 26a13 13 0 0 1 0-26z"/><rect x="19.5" y="19" width="5" height="12"/><circle cx="22" cy="14" r="3"/>
+    </symbol>
+    <!-- a assinatura: dois traços (o nome e o sublinhado), cada um desenhado do começo ao fim do caminho. Trocar a
+         assinatura é trocar estes dois "d"; ela aparece no hero, no pé de cada cópia e no contato. -->
+    <symbol id="rubrica" viewBox="0 0 200 170">
+      <path pathLength="1" d="M118 40C84 22 40 44 34 86C28 128 66 150 102 134C138 118 156 78 134 52C122 40 108 40 96 48C132 70 146 112 176 126C184 130 190 126 192 120"/>
+      <path pathLength="1" d="M20 158C72 146 136 142 188 150"/>
+    </symbol>
+  </svg>
+  <!-- Abertura: a marca enche com o carregamento, as fotos entram em tela cheia e a câmera sai de dentro da lente.
+     O fundo e a marca aparecem na primeira pintura (estilo no <head> do index.html). -->
+<div class="abre" aria-hidden="true">
+  <div class="abre__marca">
+    <svg class="abre__vazia"><use href="#marca-k"/></svg>
+    <svg class="abre__cheia"><use href="#marca-k"/></svg>
+    <svg viewBox="0 0 48 48"><circle class="abre__ponto" cx="41" cy="21" r="4"/></svg>
+  </div>
+  <span class="abre__num">00</span>
+  <!-- as fotos em tela cheia (canvas), a tinta do acento por cima e a borda inclinada que as revela -->
+  <div class="abre__filme">
+    <canvas class="abre__tela"></canvas>
+    <span class="abre__tinta"></span>
+  </div>
+</div>
+
+  <!-- Nav fixa: a marca, o nome (só no topo da página) e o botão do menu. A cor troca sozinha sobre fundo escuro. -->
+<header class="nav">
+  <a class="nav__marca" href="#inicio" aria-label="Instante, início">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#marca-k"/><circle class="nav__ponto" cx="41" cy="21" r="4"/></svg>
+  </a>
+  <a class="nav__nome titulo" href="#inicio">Instante foto e filme</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu">
+    <span class="nav__traco"></span><span class="nav__traco"></span>
+  </button>
+</header>
+
+  <!-- Menu de tela cheia: sete links gigantes em duas linhas, as redes e os créditos. -->
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <div class="grao grao--escuro"></div>
+  <nav class="menu__links titulo" aria-label="Seções">
+    <a class="menu__link" href="#inicio">Início</a>
+    <a class="menu__link" href="#assinadas">Instantes</a>
+    <a class="menu__link" href="#manifesto">Manifesto</a>
+    <a class="menu__link" href="#campanhas">Serviços</a>
+    <a class="menu__link" href="#projeto">Ensaios</a>
+    <a class="menu__link" href="#fora">Eventos</a>
+    <a class="menu__link" href="#contato">Contato</a>
+  </nav>
+  <div class="menu__redes">
+    <!-- redes: troque os endereços pelos seus. Ícones do Simple Icons (CC0). -->
+<ul class="redes">
+  <li><a class="redes__link" href="https://www.instagram.com/instantefotoefilmes" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+  <li><a class="redes__link" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Vim%20pelo%20site%20da%20Instante%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></li>
+</ul>
+
+  </div>
+  <div class="menu__pe">
+    <span>© 2026 Instante</span>
+    <span class="menu__pe-meio"><a href="#contato">Privacidade</a><a href="#contato">Termos</a></span>
+    <span>Fotos ilustrativas</span>
+  </div>
+</div>
+
+  <main>
+    <!-- A cena de abertura, presa na tela: o hero, o painel escuro das fotos assinadas que sobe por cima dele com a borda
+     inclinada, o trilho de cópias, a frase e a pilha de bastidores. A rolagem conduz tudo (src/motion/palco.js). -->
+<section class="palco" id="inicio" data-cena>
+  <div class="palco__preso">
+
+    <!-- HERO: o retrato recortado, as fotos passando na lente, a cópia assinada e a assinatura -->
+    <div class="hero">
+      <div class="hero__letras titulo" aria-hidden="true"><span>Instante</span><span>Instante</span></div>
+      <div class="grao"></div>
+      <h1 class="so-leitor">Instante Foto e Filme: fotografia e filmes documentais em Sumaré e região</h1>
+      <div class="hero__camera">
+        <img class="hero__busto" src="./img/retrato.webp" width="1536" height="1024" fetchpriority="high" onload="this.parentNode.classList.add('is-pronta')"
+          alt="Ilustração provisória: fotógrafa com a câmera na frente do rosto, lente apontada para você">
+        <!-- a lente: um canvas redondo em cima do vidro, com o reflexo do vidro de volta por cima -->
+        <div class="lente" aria-hidden="true">
+          <canvas class="lente__tela" width="720" height="720"></canvas>
+          <img class="lente__vidro" src="./img/retrato-vidro.webp" alt="" width="250" height="250" decoding="async">
+        </div>
+      </div>
+      <p class="hero__legenda">O chá, o making of, a emoção de cada fase: o instante em que a história acontece de verdade.</p>
+      <div class="hero__direita">
+        <svg class="rubrica hero__rubrica" viewBox="0 0 200 170" role="img" aria-label="Assinatura de Quézia Andrade"><use href="#rubrica"/></svg>
+        <p class="hero__texto">Eu me envolvo em cada história como se fosse minha. Fotos, filmes e stories feitos de forma documental e espontânea.</p>
+      </div>
+    </div>
+
+    <!-- FOTOS ASSINADAS: o painel escuro, o título gigante, a régua dos anos, o trilho e a frase -->
+    <div class="painel" id="assinadas">
+      <div class="painel__tinta"></div>
+      <div class="grao grao--escuro"></div>
+      <h2 class="painel__titulo titulo" data-justa="palavras">Instantes</h2>
+      <div class="regua" aria-hidden="true">
+        <span class="regua__ano">2020</span><span class="regua__ano">2021</span><span class="regua__ano">2023</span><span class="regua__ano">2025</span><span class="regua__ano">2026</span>
+      </div>
+
+      <ol class="trilho">
+        <li class="copia" style="--giro:1.6deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-sal.webp" alt="Espaço para foto" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">02</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Chá</b><span class="copia__dado">Making of e detalhes</span></p>
+        </li>
+        <li class="copia" style="--giro:-1.4deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-mestre.webp" alt="Espaço para foto" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">03</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Família</b><span class="copia__dado">Ensaio em estúdio</span></p>
+        </li>
+        <li class="copia" style="--giro:2.2deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-meia-noite.webp" alt="Espaço para foto" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">04</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Mulher</b><span class="copia__dado">Retrato autoral</span></p>
+        </li>
+        <li class="copia" style="--giro:-1.8deg">
+          <span class="copia__papel">
+            <img class="copia__foto" src="./img/foto-salto.webp" alt="Espaço para foto" width="900" height="1125" decoding="async">
+            <span class="copia__luz"></span>
+            <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">05</span><i class="copia__selo"></i></span>
+          </span>
+          <p class="copia__legenda"><b class="copia__nome">Marca</b><span class="copia__dado">Conteúdo criativo</span></p>
+        </li>
+      </ol>
+
+      <!-- A FRASE: chega da direita gigante, em pontos, e enche de cor linha a linha -->
+      <blockquote class="frase" id="manifesto">
+        <span class="frase__aspas titulo" aria-hidden="true">“”</span>
+        <div class="frase__bloco">
+          <canvas class="frase__pontos" aria-hidden="true"></canvas>
+          <p class="frase__linhas titulo">
+            <!-- cada linha é uma .frase__linha; no celular as .frase__parte viram as linhas (cinco, mais curtas) -->
+            <span class="frase__linha"><span class="frase__parte">Não registro</span> <span class="frase__parte">a pose.</span></span>
+            <span class="frase__linha"><span class="frase__parte">Registro o</span> <span class="frase__parte">instante</span></span>
+            <span class="frase__linha"><span class="frase__parte">de verdade.</span></span>
+          </p>
+        </div>
+        <p class="frase__sub">A pose é o que a gente quer mostrar. O instante é quem a gente é. <br>É nesse intervalo que eu aperto o botão.</p>
+      </blockquote>
+    </div>
+
+    <!-- a primeira cópia: mora no hero e voa para o começo do trilho quando o painel sobe -->
+    <figure class="copia copia--voa" style="--giro:-2.2deg">
+      <span class="copia__faces">
+        <span class="copia__papel">
+          <img class="copia__foto" src="./img/foto-campea.webp" alt="Espaço para foto" width="900" height="1125" fetchpriority="high">
+          <span class="copia__luz"></span>
+          <span class="copia__pe"><svg class="copia__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg><span class="copia__tiragem">01</span><i class="copia__selo"></i></span>
+        </span>
+        <!-- o verso do papel, que aparece no meio da volta -->
+        <span class="copia__verso" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#marca-k"/></svg><span>Cópia de autor<br>Instante foto e filme</span></span>
+      </span>
+      <figcaption class="copia__legenda"><b class="copia__nome">Gestante</b><span class="copia__dado">Ensaio externo</span></figcaption>
+    </figure>
+
+    <!-- a pilha de bastidores, que sobe por cima da frase -->
+    <div class="pilha">
+      <figure class="insta" style="--giro:-4deg; --dx:-14"><img src="./img/insta-1.webp" alt="Espaço para foto" width="640" height="640" decoding="async"></figure>
+      <figure class="insta" style="--giro:3deg; --dx:16"><img src="./img/insta-2.webp" alt="Espaço para foto" width="640" height="640" decoding="async"></figure>
+      <figure class="insta" style="--giro:-1.5deg; --dx:-2"><img src="./img/insta-3.webp" alt="Espaço para foto" width="640" height="640" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+    <!-- CAMPANHAS: o título gigante preso, o objeto do meio que troca a cada marca, o texto à esquerda com a barrinha
+     de passos, o botão à direita e a faixa de marcas no pé. Cada .peca casa com um .cliente, na mesma ordem. -->
+<section class="campanhas" id="campanhas" data-cena>
+  <div class="campanhas__preso">
+    <div class="grao grao--escuro"></div>
+    <h2 class="campanhas__titulo titulo" data-justa>Serviços</h2>
+
+    <div class="campanhas__pecas">
+      <figure class="peca peca--dupla is-ativa"><img class="peca__folha" src="./img/srv-1-a.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"><img class="peca__folha" src="./img/srv-1-b.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="peca peca--dupla"><img class="peca__folha" src="./img/srv-2-a.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"><img class="peca__folha" src="./img/srv-2-b.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="peca peca--dupla"><img class="peca__folha" src="./img/srv-3-a.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"><img class="peca__folha" src="./img/srv-3-b.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="peca peca--dupla"><img class="peca__folha" src="./img/srv-4-a.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"><img class="peca__folha" src="./img/srv-4-b.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="peca peca--dupla"><img class="peca__folha" src="./img/srv-5-a.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"><img class="peca__folha" src="./img/srv-5-b.webp" alt="Espaço para foto" width="700" height="900" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <div class="campanhas__info">
+      <ol class="passos" aria-hidden="true"><li class="is-ativo"></li><li></li><li></li><li></li><li></li></ol>
+      <div class="clientes">
+        <article class="cliente is-ativo">
+          <h3 class="cliente__nome">Ensaios</h3>
+          <p class="cliente__texto">Gestantes, mulheres e famílias, em estúdio ou ao ar livre. Direção leve, tempo de sobra e fotos que parecem você.</p>
+        </article>
+        <article class="cliente">
+          <h3 class="cliente__nome">Storymaker</h3>
+          <p class="cliente__texto">Cobertura em tempo real de chás, noivados e aniversários: o making of e a emoção contados nos stories enquanto acontecem.</p>
+        </article>
+        <article class="cliente">
+          <h3 class="cliente__nome">Conteúdo de marca</h3>
+          <p class="cliente__texto">Imagens bonitas e criativas para clínicas de estética e marcas autorais, que traduzem o universo da sua marca.</p>
+        </article>
+        <article class="cliente">
+          <h3 class="cliente__nome">Corporativo</h3>
+          <p class="cliente__texto">Inaugurações, palestras e eventos corporativos registrados com olhar atento ao que importa.</p>
+        </article>
+        <article class="cliente">
+          <h3 class="cliente__nome">Filmes</h3>
+          <p class="cliente__texto">Filmes documentais e espontâneos, que guardam o movimento, o som e o sentimento do dia.</p>
+        </article>
+      </div>
+    </div>
+
+    <a class="botao campanhas__botao" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento</a>
+
+    <div class="faixa campanhas__faixa" aria-label="Áreas de atendimento">
+      <div class="faixa__trilho">
+        <!-- As marcas atendidas (todas inventadas): cada uma é um nome com o próprio desenho de letra. Troque pelos logos
+     dos seus clientes, em SVG de uma cor só. O grupo entra duas vezes na faixa para o laço não ter emenda. -->
+<ul class="faixa__grupo">
+  <li class="marca marca--aro">Gestantes</li>
+  <li class="marca marca--mirra">Famílias</li>
+  <li class="marca marca--duna">Mulheres</li>
+  <li class="marca marca--aro">Eventos</li>
+  <li class="marca marca--mirra">Marcas</li>
+  <li class="marca marca--duna">Filmes</li>
+  <li class="marca marca--aro">Sumaré</li>
+  <li class="marca marca--mirra">Paulínia</li>
+  <li class="marca marca--duna">Hortolândia</li>
+  <li class="marca marca--aro">Campinas</li>
+</ul>
+
+        <!-- As marcas atendidas (todas inventadas): cada uma é um nome com o próprio desenho de letra. Troque pelos logos
+     dos seus clientes, em SVG de uma cor só. O grupo entra duas vezes na faixa para o laço não ter emenda. -->
+<ul class="faixa__grupo">
+  <li class="marca marca--aro">Gestantes</li>
+  <li class="marca marca--mirra">Famílias</li>
+  <li class="marca marca--duna">Mulheres</li>
+  <li class="marca marca--aro">Eventos</li>
+  <li class="marca marca--mirra">Marcas</li>
+  <li class="marca marca--duna">Filmes</li>
+  <li class="marca marca--aro">Sumaré</li>
+  <li class="marca marca--mirra">Paulínia</li>
+  <li class="marca marca--duna">Hortolândia</li>
+  <li class="marca marca--aro">Campinas</li>
+</ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- PROJETO: a seção clara sobe por cima das campanhas com a borda inclinada. A faixa de fotos é uma sanfona: a
+     aberta fica em cor e as outras, estreitas, em retícula. Abre no hover, no foco, no clique e no toque. -->
+<section class="projeto" id="projeto" data-cena>
+  <div class="grao"></div>
+  <div class="projeto__dentro">
+    <h2 class="projeto__titulo titulo">Feito para a sua fase</h2>
+
+    <div class="sanfona" role="group" aria-label="Fotos de ensaios">
+      <button class="sanfona__foto is-aberta" type="button" aria-pressed="true"><img src="./img/praca-1.webp" alt="Espaço para foto" width="1400" height="933" loading="lazy" decoding="async"></button>
+      <button class="sanfona__foto" type="button" aria-pressed="false"><img src="./img/praca-2.webp" alt="Espaço para foto" width="1400" height="933" loading="lazy" decoding="async"></button>
+      <button class="sanfona__foto" type="button" aria-pressed="false"><img src="./img/praca-3.webp" alt="Espaço para foto" width="1400" height="933" loading="lazy" decoding="async"></button>
+      <button class="sanfona__foto" type="button" aria-pressed="false"><img src="./img/praca-4.webp" alt="Espaço para foto" width="1400" height="933" loading="lazy" decoding="async"></button>
+      <button class="sanfona__foto" type="button" aria-pressed="false"><img src="./img/praca-5.webp" alt="Espaço para foto" width="1400" height="933" loading="lazy" decoding="async"></button>
+    </div>
+
+    <div class="projeto__pe">
+      <h3 class="projeto__nome">Ensaios sem pressa</h3>
+      <p class="projeto__texto">Gestantes, mulheres e famílias, externo ou em estúdio. Uma conversa antes, direção leve e o tempo que a sua história pede.</p>
+      <a class="botao botao--escuro projeto__botao" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Vim%20pelo%20site%20da%20Instante%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener">Quero o meu ensaio</a>
+    </div>
+  </div>
+</section>
+
+    <!-- o fundo do fim da página: "fora do estúdio" e o contato dividem um fundo só, que vai do papel ao escuro.
+         Esta camada (a cor, a luz e o grão) fica presa à tela daqui até o fim da página, e as duas seções passam
+         por cima dela sem fundo próprio: assim não existe emenda entre uma e outra -->
+    <div class="fundo-fim" aria-hidden="true"><div class="fundo-fim__luz"></div><div class="grao"></div><div class="grao grao--escuro"></div></div>
+    <!-- FORA DO ESTÚDIO: a frase em duas linhas e o varal de cópias, que anda de lado com a rolagem e balança. -->
+<section class="fora" id="fora" data-cena>
+  <h2 class="fora__titulo titulo"><span>Do chá ao palco,</span><span>a gente está lá</span></h2>
+
+  <div class="varal">
+    <ul class="varal__fio">
+      <li class="varal__copia" style="--giro:-3deg; --desce:18"><figure><img src="./img/fora-1.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Chá de bebê</figcaption></figure></li>
+      <li class="varal__copia" style="--giro:2deg; --desce:-10"><figure><img src="./img/fora-2.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Making of</figcaption></figure></li>
+      <li class="varal__copia" style="--giro:-1.2deg; --desce:26"><figure><img src="./img/fora-3.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Noivado</figcaption></figure></li>
+      <li class="varal__copia" style="--giro:2.6deg; --desce:-4"><figure><img src="./img/fora-4.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Inauguração</figcaption></figure></li>
+      <li class="varal__copia" style="--giro:-2.4deg; --desce:20"><figure><img src="./img/fora-5.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Palestra</figcaption></figure></li>
+      <li class="varal__copia" style="--giro:1.4deg; --desce:2"><figure><img src="./img/fora-6.webp" alt="Espaço para foto" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Aniversário</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+    <!-- CONTATO: o fundo escurece (a camada do fundo está no index.html, dividida com "fora do estúdio"); painel de
+     navegação com entalhe à esquerda, a assinatura que se desenha, a chamada, o botão, o fotógrafo de perfil
+     sangrando à direita e a faixa de marcas no pé. -->
+<section class="contato" id="contato" data-cena data-fecho>
+  <footer class="rodape">
+    <a class="rodape__marca" href="#inicio" aria-label="Instante, início"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#marca-k"/><circle class="nav__ponto" cx="41" cy="21" r="4"/></svg></a>
+    <nav class="rodape__links" aria-label="Rodapé">
+      <a href="#inicio">Início</a>
+      <a href="#assinadas">Instantes</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#campanhas">Serviços</a>
+      <a href="#projeto">Ensaios</a>
+      <a href="#fora">Eventos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="rodape__baixo">
+      <!-- redes: troque os endereços pelos seus. Ícones do Simple Icons (CC0). -->
+<ul class="redes">
+  <li><a class="redes__link" href="https://www.instagram.com/instantefotoefilmes" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+  <li><a class="redes__link" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Vim%20pelo%20site%20da%20Instante%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></li>
+</ul>
+
+    </div>
+    <div class="rodape__creditos">
+      <span>Fotografia e filme · Sumaré e região</span><span class="rodape__dir"><a href="#contato">Privacidade</a><a href="#contato">Termos</a></span>
+      <span>© 2026 Instante Foto e Filme</span><span class="rodape__dir">Fotos ilustrativas</span>
+    </div>
+  </footer>
+
+  <div class="contato__centro">
+    <svg class="rubrica contato__rubrica" viewBox="0 0 200 170" aria-hidden="true"><use href="#rubrica"/></svg>
+    <h2 class="contato__titulo titulo"><span class="enche">Vamos criar</span><span class="enche">juntas?</span></h2>
+    <a class="botao botao--brilho contato__botao" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Vim%20pelo%20site%20da%20Instante%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+
+  <div class="faixa contato__faixa" aria-hidden="true">
+    <div class="faixa__trilho">
+      <!-- As marcas atendidas (todas inventadas): cada uma é um nome com o próprio desenho de letra. Troque pelos logos
+     dos seus clientes, em SVG de uma cor só. O grupo entra duas vezes na faixa para o laço não ter emenda. -->
+<ul class="faixa__grupo">
+  <li class="marca marca--aro">Gestantes</li>
+  <li class="marca marca--mirra">Famílias</li>
+  <li class="marca marca--duna">Mulheres</li>
+  <li class="marca marca--aro">Eventos</li>
+  <li class="marca marca--mirra">Marcas</li>
+  <li class="marca marca--duna">Filmes</li>
+  <li class="marca marca--aro">Sumaré</li>
+  <li class="marca marca--mirra">Paulínia</li>
+  <li class="marca marca--duna">Hortolândia</li>
+  <li class="marca marca--aro">Campinas</li>
+</ul>
+
+      <!-- As marcas atendidas (todas inventadas): cada uma é um nome com o próprio desenho de letra. Troque pelos logos
+     dos seus clientes, em SVG de uma cor só. O grupo entra duas vezes na faixa para o laço não ter emenda. -->
+<ul class="faixa__grupo">
+  <li class="marca marca--aro">Gestantes</li>
+  <li class="marca marca--mirra">Famílias</li>
+  <li class="marca marca--duna">Mulheres</li>
+  <li class="marca marca--aro">Eventos</li>
+  <li class="marca marca--mirra">Marcas</li>
+  <li class="marca marca--duna">Filmes</li>
+  <li class="marca marca--aro">Sumaré</li>
+  <li class="marca marca--mirra">Paulínia</li>
+  <li class="marca marca--duna">Hortolândia</li>
+  <li class="marca marca--aro">Campinas</li>
+</ul>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+</body>
+</html>
