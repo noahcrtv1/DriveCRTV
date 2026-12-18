@@ -109,3 +109,7 @@ footer .brand{color:var(--bg);margin-bottom:.6rem}
   .g4{grid-column:span 2}
   .valores li{flex-direction:column;gap:.2rem}
 }
+.mapa{filter:none;background:var(--bg2);display:grid}
+.mapa-card{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1rem;padding:3rem;min-height:320px;border:1px solid var(--line)}
+.mapa-card span,.mapa-card em{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.mapa-card strong{font:300 2rem/1.2 var(--serif)}
