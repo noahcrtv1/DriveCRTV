@@ -38,8 +38,8 @@
   <style>html{background:#090707}html:not(.abertura){background:#e6e0d7}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.abre{z-index:80;background:#090707;place-items:center;display:none;position:fixed;inset:0;overflow:hidden}.abertura .abre{display:grid}.abre__marca{width:52px;height:52px;position:relative}.abre__marca svg{width:100%;height:100%;position:absolute;inset:0}.abre__vazia{fill:#3a3536}.abre__cheia{fill:#f6f3ee;clip-path:inset(calc((1 - var(--carga,0)) * 100%) 0 0 0)}.abre__ponto{fill:#f01810;opacity:0}.abre__num{letter-spacing:.2em;color:#6d6767;font:500 10px/1 ui-monospace,Menlo,monospace;position:absolute;top:calc(50% + 44px);left:50%;transform:translate(-50%)}.abertura main,.abertura .nav,.abertura .menu{visibility:hidden}.abertura.abertura-viva main,.abertura.abertura-viva .nav{visibility:visible}</style>
   <link rel="preload" as="image" href="./img/retrato.webp" fetchpriority="high">
   <link rel="preload" as="image" href="./img/foto-campea.webp">
-  <script type="module" crossorigin src="./assets/index-lugw_3Z1.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BVrkWbo6.css">
+  <script type="module" crossorigin src="./assets/index-BkthUBsg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cs4SGrTD.css">
 </head>
 <body>
   <!-- o símbolo da marca e a assinatura, desenhados uma vez e chamados com <use> onde aparecem -->
@@ -54,6 +54,7 @@
       <path pathLength="1" d="M20 158C72 146 136 142 188 150"/>
     </symbol>
   </svg>
+  <a class="wa-flutua" href="https://wa.me/5519997675238?text=Oi%2C%20Qu%C3%A9zia!%20Vim%20pelo%20site%20da%20Instante." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4a10.6 10.6 0 1 1-5.6 19.6l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-3.8 5.3c-.3 0-.7.1-1 .5-.4.4-1.300 1.300-1.300 3.200s1.400 3.700 1.600 4c.2.3 2.700 4.300 6.600 5.800 3.300 1.300 3.900 1 4.600.9.700-.1 2.300-.9 2.600-1.800.3-.9.3-1.600.2-1.800l-.6-.3-2.400-1.200c-.3-.1-.6-.2-.8.200l-1.100 1.400c-.2.200-.4.300-.7.100-.3-.1-1.400-.5-2.600-1.600-1-.9-1.600-2-1.800-2.300-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1.100-2.600c-.3-.7-.6-.6-.8-.6z"/></svg></a>
   <!-- Abertura: a marca enche com o carregamento, as fotos entram em tela cheia e a câmera sai de dentro da lente.
      O fundo e a marca aparecem na primeira pintura (estilo no <head> do index.html). -->
 <div class="abre" aria-hidden="true">
@@ -326,14 +327,15 @@
   <div class="baralho__palco">
     <h2 class="baralho__titulo titulo">Histórias <em>reais</em></h2>
     <div class="baralho__mesa">
-      <figure class="carta"><img src="./img/srv-1-a.webp" alt="Ensaio gestante (foto ilustrativa)" loading="lazy"></figure>
-      <figure class="carta"><img src="./img/srv-2-a.webp" alt="Storymaker (foto ilustrativa)" loading="lazy"></figure>
-      <figure class="carta"><img src="./img/srv-3-a.webp" alt="Conteúdo de marca (foto ilustrativa)" loading="lazy"></figure>
-      <figure class="carta"><img src="./img/srv-4-a.webp" alt="Corporativo (foto ilustrativa)" loading="lazy"></figure>
-      <figure class="carta"><img src="./img/srv-5-a.webp" alt="Filmes (foto ilustrativa)" loading="lazy"></figure>
-      <figure class="carta"><img src="./img/srv-1-b.webp" alt="Família (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Ensaio gestante"><img src="./img/srv-1-a.webp" alt="Ensaio gestante (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Storymaker"><img src="./img/srv-2-a.webp" alt="Storymaker (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Conteúdo de marca"><img src="./img/srv-3-a.webp" alt="Conteúdo de marca (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Corporativo"><img src="./img/srv-4-a.webp" alt="Corporativo (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Filmes"><img src="./img/srv-5-a.webp" alt="Filmes (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta" tabindex="0" role="button" data-nome="Família"><img src="./img/srv-1-b.webp" alt="Família (foto ilustrativa)" loading="lazy"></figure>
     </div>
   </div>
+<dialog class="carta-ver"><button class="carta-ver__x" aria-label="Fechar">×</button><img alt=""><h3></h3><p>Foto ilustrativa. Aqui entra uma história real da Quézia.</p><a class="botao botao--brilho carta-ver__wa" target="_blank" rel="noopener" href="#">Quero esse</a></dialog>
 </section>
 
     <!-- JANELA (inspirada na Maison): a próxima seção sobe por uma janela em arco que se abre até tomar a tela. -->
@@ -341,6 +343,64 @@
   <div class="janela__palco">
     <div class="janela__arco"><img src="./img/lente-palco.webp" alt="" loading="lazy"></div>
     <p class="janela__texto">Cada fase merece<br>ser lembrada.</p>
+  </div>
+</section>
+
+    <section class="galeria" id="galeria" aria-label="Galeria">
+  <h2 class="galeria__titulo titulo">Galeria</h2>
+  <div class="filtros" role="tablist" aria-label="Filtrar fotos">
+    <button class="filtro is-on" data-f="todas">Todas</button>
+    <button class="filtro" data-f="gestante">Gestante</button>
+    <button class="filtro" data-f="familia">Família</button>
+    <button class="filtro" data-f="marca">Marca</button>
+    <button class="filtro" data-f="eventos">Eventos</button>
+  </div>
+  <div class="galeria__grade">
+    <img data-cat="gestante" src="./img/praca-1.webp" alt="Gestante (foto ilustrativa)" loading="lazy">
+    <img data-cat="familia" src="./img/praca-2.webp" alt="Família (foto ilustrativa)" loading="lazy">
+    <img data-cat="marca" src="./img/praca-3.webp" alt="Marca (foto ilustrativa)" loading="lazy">
+    <img data-cat="eventos" src="./img/praca-4.webp" alt="Eventos (foto ilustrativa)" loading="lazy">
+    <img data-cat="gestante" src="./img/fora-1.webp" alt="Gestante (foto ilustrativa)" loading="lazy">
+    <img data-cat="familia" src="./img/fora-2.webp" alt="Família (foto ilustrativa)" loading="lazy">
+    <img data-cat="marca" src="./img/fora-3.webp" alt="Marca (foto ilustrativa)" loading="lazy">
+    <img data-cat="eventos" src="./img/fora-4.webp" alt="Eventos (foto ilustrativa)" loading="lazy">
+  </div>
+</section>
+
+    <section class="antes" id="antes" aria-label="Antes e depois">
+  <h2 class="antes__titulo titulo">Do bruto ao <em>sentido</em></h2>
+  <p class="antes__sub">Arraste para ver a cor e a luz do tratamento. (Foto ilustrativa.)</p>
+  <div class="comp" style="--pos:50%">
+    <img class="comp__img" src="./img/srv-1-a.webp" alt="Depois">
+    <img class="comp__img comp__antes" src="./img/srv-1-a.webp" alt="Antes">
+    <span class="comp__linha" aria-hidden="true"><i></i></span>
+    <input class="comp__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+    <span class="comp__tag comp__tag--a">Antes</span><span class="comp__tag comp__tag--d">Depois</span>
+  </div>
+</section>
+
+    <section class="depo" id="depoimentos" aria-label="Depoimentos">
+  <h2 class="depo__titulo titulo">Quem viveu</h2>
+  <div class="depo__trilho">
+    <blockquote class="depo__card"><p>[preencher: depoimento real de cliente]</p><cite>— [nome], gestante</cite></blockquote>
+    <blockquote class="depo__card"><p>[preencher: depoimento real de cliente]</p><cite>— [nome], empreendedora</cite></blockquote>
+    <blockquote class="depo__card"><p>[preencher: depoimento real de cliente]</p><cite>— [nome], família</cite></blockquote>
+    <blockquote class="depo__card"><p>[preencher: depoimento real de cliente]</p><cite>— [nome], evento corporativo</cite></blockquote>
+  </div>
+  <p class="depo__dica">Deslize para o lado →</p>
+</section>
+
+    <section class="quiz" id="quiz" aria-label="Qual ensaio combina com você">
+  <h2 class="quiz__titulo titulo">Qual instante <em>é o seu?</em></h2>
+  <div class="quiz__caixa" data-passo="0">
+    <div class="quiz__q" data-q="0"><p>Qual é a sua fase agora?</p>
+      <button data-v="Ensaio gestante">Esperando um bebê</button><button data-v="Ensaio de família">Família crescendo</button>
+      <button data-v="Conteúdo de marca">Meu negócio</button><button data-v="Cobertura de evento">Um evento</button></div>
+    <div class="quiz__q" data-q="1" hidden><p>Como você quer as fotos?</p>
+      <button data-v="espontâneas, sem pose">Espontâneas, sem pose</button><button data-v="com direção leve">Com direção leve</button><button data-v="em vídeo e stories">Em vídeo e stories</button></div>
+    <div class="quiz__q" data-q="2" hidden><p>Para quando?</p>
+      <button data-v="neste mês">Neste mês</button><button data-v="nos próximos meses">Próximos meses</button><button data-v="ainda estou explorando">Explorando</button></div>
+    <div class="quiz__fim" hidden><p class="quiz__res"></p><a class="botao botao--brilho quiz__wa" target="_blank" rel="noopener" href="#">Chamar a Quézia</a><button class="quiz__de" type="button">Refazer</button></div>
   </div>
 </section>
 
