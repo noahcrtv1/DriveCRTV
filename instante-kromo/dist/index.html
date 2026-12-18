@@ -38,8 +38,8 @@
   <style>html{background:#090707}html:not(.abertura){background:#e6e0d7}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.abre{z-index:80;background:#090707;place-items:center;display:none;position:fixed;inset:0;overflow:hidden}.abertura .abre{display:grid}.abre__marca{width:52px;height:52px;position:relative}.abre__marca svg{width:100%;height:100%;position:absolute;inset:0}.abre__vazia{fill:#3a3536}.abre__cheia{fill:#f6f3ee;clip-path:inset(calc((1 - var(--carga,0)) * 100%) 0 0 0)}.abre__ponto{fill:#f01810;opacity:0}.abre__num{letter-spacing:.2em;color:#6d6767;font:500 10px/1 ui-monospace,Menlo,monospace;position:absolute;top:calc(50% + 44px);left:50%;transform:translate(-50%)}.abertura main,.abertura .nav,.abertura .menu{visibility:hidden}.abertura.abertura-viva main,.abertura.abertura-viva .nav{visibility:visible}</style>
   <link rel="preload" as="image" href="./img/retrato.webp" fetchpriority="high">
   <link rel="preload" as="image" href="./img/foto-campea.webp">
-  <script type="module" crossorigin src="./assets/index-C_zHWkMr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-2DZ2w2Gy.css">
+  <script type="module" crossorigin src="./assets/index-B3W_kSS9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKFerXdv.css">
 </head>
 <body>
   <!-- o símbolo da marca e a assinatura, desenhados uma vez e chamados com <use> onde aparecem -->
@@ -321,10 +321,33 @@
   </div>
 </section>
 
+    <!-- BARALHO (inspirado no Drip): cartas que saem da pilha, abrem em leque e pousam em grade; presas à rolagem. -->
+<section class="baralho" id="baralho" aria-label="Algumas histórias">
+  <div class="baralho__palco">
+    <h2 class="baralho__titulo titulo">Histórias <em>reais</em></h2>
+    <div class="baralho__mesa">
+      <figure class="carta"><img src="./img/srv-1-a.webp" alt="Ensaio gestante (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta"><img src="./img/srv-2-a.webp" alt="Storymaker (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta"><img src="./img/srv-3-a.webp" alt="Conteúdo de marca (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta"><img src="./img/srv-4-a.webp" alt="Corporativo (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta"><img src="./img/srv-5-a.webp" alt="Filmes (foto ilustrativa)" loading="lazy"></figure>
+      <figure class="carta"><img src="./img/srv-1-b.webp" alt="Família (foto ilustrativa)" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+    <!-- JANELA (inspirada na Maison): a próxima seção sobe por uma janela em arco que se abre até tomar a tela. -->
+<section class="janela" id="janela" aria-label="Do chá ao palco">
+  <div class="janela__palco">
+    <div class="janela__arco"><img src="./img/lente-palco.webp" alt="" loading="lazy"></div>
+    <p class="janela__texto">Cada fase merece<br>ser lembrada.</p>
+  </div>
+</section>
+
     <!-- o fundo do fim da página: "fora do estúdio" e o contato dividem um fundo só, que vai do papel ao escuro.
          Esta camada (a cor, a luz e o grão) fica presa à tela daqui até o fim da página, e as duas seções passam
          por cima dela sem fundo próprio: assim não existe emenda entre uma e outra -->
-    <div class="fundo-fim" aria-hidden="true"><div class="fundo-fim__luz"></div><div class="grao"></div><div class="grao grao--escuro"></div></div>
+    <div class="fundo-fim" aria-hidden="true"><div class="fundo-fim__ceu"></div><div class="fundo-fim__luz"></div><div class="grao"></div><div class="grao grao--escuro"></div></div>
     <!-- FORA DO ESTÚDIO: a frase em duas linhas e o varal de cópias, que anda de lado com a rolagem e balança. -->
 <section class="fora" id="fora" data-cena>
   <h2 class="fora__titulo titulo"><span>Do chá ao palco,</span><span>a gente está lá</span></h2>
