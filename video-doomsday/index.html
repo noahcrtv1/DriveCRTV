@@ -9,24 +9,13 @@ import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-w
 
 // Act boundaries in seconds. Retime these once the narration is recorded.
 const T = [0, 8.5, 15, 26, 36, 50, 62, 69, 78], END = T[8];
-const cues = [
-  [0, 3.6, "977 milhões de dólares em um fim de semana."],
-  [3.6, 8.5, "E a pior nota da crítica em todo o universo Marvel."],
-  [8.5, 15, "Julho de 2022. O filme é anunciado com outro título."],
-  [15, 20.5, "O ator do vilão central deixa o estúdio."],
-  [20.5, 26, "Diretor e roteirista também saem do projeto."],
-  [26, 31, "Julho de 2024. Novo título, nova equipe."],
-  [31, 36, "Os irmãos Russo voltam. Downey Jr. também."],
-  [36, 41, "Custo estimado: de 400 a 500 milhões de dólares."],
-  [41, 45.5, "As filmagens começam com o roteiro incompleto."],
-  [45.5, 50, "E a estreia pula de maio para dezembro."],
-  [50, 56, "365 milhões só nos Estados Unidos e Canadá."],
-  [56, 62, "No mundo, a segunda maior abertura da história."],
-  [62, 69, "Mas o veredito divide a sala."],
-  [69, 78, "A aposta se pagou? As próximas semanas respondem."],
-];
+const cues = [[0, 4.7, "977 milhões de dólares|em um fim de semana."], [4.69, 7.91, "E a pior nota da crítica|em todo o universo Marvel."], [7.91, 10.02, "Como isso|aconteceu?"], [10.02, 11.3, "Julho de|2022."], [11.3, 15.92, "O filme é anunciado com|outro título e outro vilão."], [15.92, 19.16, "Só que o ator escalado para|esse papel deixa o estúdio."], [19.16, 22.12, "Diretor e roteirista|também saem do projeto."], [22.12, 24.18, "O plano|desmorona."], [24.18, 26.8, "Julho de 2024.|A virada."], [26.8, 28.97, "Um novo|título."], [28.97, 31.03, "A volta dos irmãos|Russo na direção"], [31.03, 33.68, "e de Robert Downey Jr.|no elenco."], [33.68, 35.2, "A aposta|sai cara."], [35.2, 39.51, "O custo estimado vai de 400|a 500 milhões de dólares."], [39.51, 42.62, "As filmagens começam com|o roteiro incompleto."], [42.62, 47.04, "E a estreia pula de maio|para dezembro de 2026."], [47.04, 52.24, "O resultado? 365 milhões só nos|Estados Unidos e Canadá."], [52.24, 53.92, "Um|recorde."], [53.92, 57.3, "No mundo, a segunda maior|abertura da história."], [57.3, 60.16, "Mas o veredito|divide a sala."], [60.16, 63.54, "Crítica: 40%.|Público: 83%."], [63.54, 69.7, "E aí, a aposta valeu a pena?|As próximas semanas respondem."]];
+// Scene times are authored on the storyboard clock and mapped to the narration here.
+const BOARD = [0, 3.6, 8.5, 15, 20.5, 26, 31, 36, 41, 45.5, 50, 56, 62, 69, 78], VOICE = [0, 4.695, 10.015, 15.917, 19.159, 24.178, 28.967, 33.684, 39.511, 42.623, 47.038, 53.924, 57.297, 63.54, 69.7];
+const remap = (t, A, B) => { let i = 0; while (i < A.length - 2 && t >= A[i + 1]) i++; return lerp(B[i], B[i + 1], (t - A[i]) / (A[i + 1] - A[i])); };
+const FILM = VOICE[VOICE.length - 1];
 const stage = new ExplainerStage({
-  id: "a-aposta", title: "A aposta de 1 bilhão", duration: END, fps: 30, aspect: "9:16", bg: "#070B12",
+  id: "a-aposta", title: "A aposta de 1 bilhão", duration: FILM, fps: 30, aspect: "9:16", bg: "#070B12",
   events: [
     { t: 0.2, sfx: "sub_drop", gain: .6 }, { t: T[1], sfx: "whoosh", gain: .5 }, { t: 9.6, sfx: "stamp", gain: .6 },
     { t: 16, sfx: "paper_flip", gain: .7 }, { t: 21, sfx: "paper_flip", gain: .7 }, { t: T[3], sfx: "riser", gain: .5 },
@@ -36,7 +25,8 @@ const stage = new ExplainerStage({
   ],
 });
 stage.meta.bgm = "docu_drone";
-stage.meta.captions = cues.map(([start, end, text]) => ({ start, end, text }));
+stage.meta.events.forEach(e => e.t = remap(e.t, BOARD, VOICE));
+stage.meta.captions = cues.map(([start, end, text]) => ({ start, end, text: text.replace("|", " ") }));
 
 const world = createPhysicalWorld("noir-maquette", { floor: false, fov: 40, shadowSpan: 11, fogDensity: .012, exposure: 1.15 });
 const { scene, camera, renderer, sun, hemi, rim } = world;
@@ -237,7 +227,7 @@ function animate(t) {
   pages.forEach(({ p, i, y }) => { const u = i > 5 ? ease(41.4 + (8 - i) * .7, 42.3 + (8 - i) * .7, t) : 0; p.position.set(.35 - .72 * u, y + .3 * Math.sin(Math.PI * u) + .012 * u * (8 - i), .16 + .1 * u); p.rotation.y = u * (.12 + .1 * (8 - i)); });
   flip.rotation.x = -.14 - 2.95 * ease(46.4, 47.5, t); flip.visible = t < 47.45;
   bars.forEach(({ o, cap, v, at }) => { const h = Math.max(.02, v * scale * (t < 10 ? 1 : ease(at, at + 2.2, t))); o.scale.y = h; o.position.y = .12 + h / 2; cap.position.y = .135 + h; });
-  const tip = -.24 * ease(64.2, 66.2, t) - .02 * Math.sin((t - 66) * 3) * Math.exp(-Math.abs(t - 66) * .9); beam.rotation.z = tip;
+  const tip = -.24 * ease(66.4, 67.8, t) - .02 * Math.sin((t - 67.6) * 3) * Math.exp(-Math.abs(t - 67.6) * .9); beam.rotation.z = tip;
   pans.forEach(({ p, s, discs }) => { p.position.set(s * .92 * Math.cos(tip), 1.5 + s * .92 * Math.sin(tip), 0); discs.forEach((d, i) => d.visible = t > 63 + i * .16); });
   vKey.intensity = 95 * ease(62, 63, t); dust(t);
 }
@@ -252,7 +242,7 @@ const heads = [
   [51.4, 56, "US$ 365 mi", "recorde nos EUA e Canadá", white], [56, 61.6, "US$ 977 mi", "no mundo, atrás só de um filme de 2019", white],
   [71.5, 78.1, "Caso em aberto", "bilheteria até 20/12/2026", gold],
 ];
-function overlay(st, t) {
+function overlay(st, t, now) {
   const { ctx: g, W, H } = st;
   let s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, "#05080ED9"); s.addColorStop(.3, "#05080E00"); s.addColorStop(.7, "#05080E00"); s.addColorStop(.86, "#05080EE0"); s.addColorStop(1, "#05080EF5");
   g.fillStyle = s; g.fillRect(0, 0, W, H);
@@ -262,17 +252,16 @@ function overlay(st, t) {
     st.drawText(big, W / 2, y, { family: F, size: 142, weight: 800, align: "center", color, alpha: k, letterSpacing: -4, maxWidth: 920, role: "title" });
     st.drawText(small, W / 2, y + 74, { family: F, size: 44, weight: 500, align: "center", color: "#CBD5DD", alpha: k, maxWidth: 900 });
   }
-  if (t > 63 && t < 69) for (const [x, big, small, c, a] of [[290, "40%", "crítica", red, 63.2], [790, "83%", "público", "#7CCBFF", 64]]) {
+  if (t > 63 && t < 69) for (const [x, big, small, c, a] of [[290, "40%", "crítica", red, 64.4], [790, "83%", "público", "#7CCBFF", 66.6]]) {
     const k = fade(a, 69);
     st.drawText(big, x, 340, { family: F, size: 170, weight: 800, align: "center", color: c, alpha: k, letterSpacing: -5, role: "title" });
     st.drawText(small, x, 414, { family: F, size: 46, weight: 500, align: "center", color: "#CBD5DD", alpha: k });
   }
-  const cue = cues.find(([a, b]) => t >= a && (t < b || b === END));
-  if (cue) { // balanced two-line caption
-    const w = cue[2].split(" "); let cut = 1, best = 1e9;
-    for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (d < best) { best = d; cut = i; } }
-    [w.slice(0, cut), w.slice(cut)].forEach((l, i) => st.drawText(l.join(" "), W / 2, 1560 + i * 68, { family: F, size: 54, weight: 700, align: "center", color: white, alpha: fade(cue[0], cue[1] === END ? END + 1 : cue[1]), maxWidth: 930, shadowBlur: 10, role: "caption" }));
+  const cue = cues.find(([a, b]) => now >= a && (now < b || b >= FILM));
+  if (cue) {
+    const k = ease(cue[0], cue[0] + .15, now);
+    cue[2].split("|").forEach((l, i) => st.drawText(l, W / 2, 1560 + i * 68, { family: F, size: 54, weight: 700, align: "center", color: white, alpha: k, maxWidth: 930, shadowBlur: 10, role: "caption" }));
   }
 }
-stage.start((t, st) => { animate(t); pose(t); world.renderToStage({ ctx: st.ctx, w: st.W, h: st.H, dpr: 1 }); overlay(st, t); });
+stage.start((now, st) => { const t = remap(now, VOICE, BOARD); animate(t); pose(t); world.renderToStage({ ctx: st.ctx, w: st.W, h: st.H, dpr: 1 }); overlay(st, t, now); });
 </script></body></html>
