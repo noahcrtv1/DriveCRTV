@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>A aposta de 1 bilhão</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, createRng, lerp, smoothstep as ease, smootherstep, TAU } from "/core/runtime/motion.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/core/runtime/physical-world.js";
+
+// Act boundaries in seconds. Retime these once the narration is recorded.
+const T = [0, 8.5, 15, 26, 36, 50, 62, 69, 78], END = T[8];
+const cues = [
+  [0, 3.6, "977 milhões de dólares em um fim de semana."],
+  [3.6, 8.5, "E a pior nota da crítica em todo o universo Marvel."],
+  [8.5, 15, "Julho de 2022. O filme é anunciado com outro título."],
+  [15, 20.5, "O ator do vilão central deixa o estúdio."],
+  [20.5, 26, "Diretor e roteirista também saem do projeto."],
+  [26, 31, "Julho de 2024. Novo título, nova equipe."],
+  [31, 36, "Os irmãos Russo voltam. Downey Jr. também."],
+  [36, 41, "Custo estimado: de 400 a 500 milhões de dólares."],
+  [41, 45.5, "As filmagens começam com o roteiro incompleto."],
+  [45.5, 50, "E a estreia pula de maio para dezembro."],
+  [50, 56, "365 milhões só nos Estados Unidos e Canadá."],
+  [56, 62, "No mundo, a segunda maior abertura da história."],
+  [62, 69, "Mas o veredito divide a sala."],
+  [69, 78, "A aposta se pagou? As próximas semanas respondem."],
+];
+const stage = new ExplainerStage({
+  id: "a-aposta", title: "A aposta de 1 bilhão", duration: END, fps: 30, aspect: "9:16", bg: "#070B12",
+  events: [
+    { t: 0.2, sfx: "sub_drop", gain: .6 }, { t: T[1], sfx: "whoosh", gain: .5 }, { t: 9.6, sfx: "stamp", gain: .6 },
+    { t: 16, sfx: "paper_flip", gain: .7 }, { t: 21, sfx: "paper_flip", gain: .7 }, { t: T[3], sfx: "riser", gain: .5 },
+    { t: 28, sfx: "click", gain: .7 }, { t: 37, sfx: "stamp", gain: .5 }, { t: 41.3, sfx: "paper_flip", gain: .7 },
+    { t: 46.5, sfx: "marker", gain: .7 }, { t: 51, sfx: "riser", gain: .6 }, { t: 63, sfx: "data_tick", gain: .6 },
+    { t: T[7], sfx: "shutter", gain: .6 },
+  ],
+});
+stage.meta.bgm = "docu_drone";
+stage.meta.captions = cues.map(([start, end, text]) => ({ start, end, text }));
+
+const world = createPhysicalWorld("noir-maquette", { floor: false, fov: 40, shadowSpan: 11, fogDensity: .012, exposure: 1.15 });
+const { scene, camera, renderer, sun, hemi, rim } = world;
+scene.environmentIntensity = .32;
+sun.position.set(4, 11, 7); sun.color.set("#C9DDF0"); sun.intensity = 1.35; hemi.intensity = .5;
+rim.color.set("#7CC4FF"); rim.intensity = 1.6;
+
+const { stone, brushedMetal, paper } = PhysicalMaterials;
+const matte = (color, roughness = .72, metalness = .05) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+const glowMat = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+const M = {
+  floor: stone("#4A5662"), wall: stone("#5C6975"), dark: matte("#141B24"), ink: matte("#222D39"), wood: matte("#6B4327", .55),
+  woodD: matte("#3E2718", .6), cork: stone("#A9743F"), bone: paper("#EFE8D6"), steel: brushedMetal("#93A4B0", .6, .34),
+  brass: brushedMetal("#D9A552", .65, .32), canvas: matte("#1B222C", .92), green: matte("#4F8060", .8), band: paper("#E9DFBE"),
+  red: matte("#D7263D", .5), amber: glowMat("#FFC66B"), hot: glowMat("#FF4256"), ice: glowMat("#BFEFFF"), blue: matte("#2F7FB8", .45),
+};
+const rng = createRng("a-aposta");
+const G = (p, x = 0, y = 0, z = 0) => { const o = new THREE.Group(); o.position.set(x, y, z); p.add(o); return o; };
+const cubeG = new THREE.BoxGeometry();
+function box(p, m, x, y, z, w, h, d, ry = 0, rz = 0) {
+  const o = new THREE.Mesh(cubeG, m); o.position.set(x, y, z); o.scale.set(w, h, d); o.rotation.set(0, ry, rz);
+  o.castShadow = o.receiveShadow = !m.isMeshBasicMaterial; p.add(o); return o;
+}
+function cyl(p, m, x, y, z, r, h, r2 = r) {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, h, 36), m); o.position.set(x, y, z);
+  o.castShadow = o.receiveShadow = true; p.add(o); return o;
+}
+// Thin bar between two points: legs, strings and braces.
+function rod(p, m, a, b, r) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), o = cyl(p, m, 0, 0, 0, r, A.distanceTo(B));
+  o.position.copy(A).add(B).multiplyScalar(.5);
+  o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.sub(A).normalize()); return o;
+}
+function tex(w, h, paint) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function print(p, w, h, x, y, z, paint, res = 420) {
+  const m = new THREE.MeshStandardMaterial({ map: tex(res, Math.round(res * h / w), paint), roughness: .85 });
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.receiveShadow = true; p.add(o); return o;
+}
+const F = "Arial, 'Liberation Sans', sans-serif";
+function text(g, s, x, y, size, color = "#1A1D22", align = "center") {
+  g.fillStyle = color; g.textAlign = align; g.textBaseline = "middle"; g.font = `800 ${size}px ${F}`; g.fillText(s, x, y);
+}
+const falloff = tex(256, 256, g => {
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  [1, .7, .34, .12, .03, 0].forEach((a, i) => r.addColorStop(i / 5, `rgba(255,255,255,${a})`)); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+});
+function halo(p, x, y, z, s, color, opacity) {
+  const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: falloff, color, opacity, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  o.position.set(x, y, z); o.scale.setScalar(s); p.add(o); return o;
+}
+function spot(x, y, z, tx, ty, tz, color, power, angle) {
+  const l = new THREE.SpotLight(color, power, 14, angle, .65, 1.5); l.position.set(x, y, z); l.target.position.set(tx, ty, tz);
+  scene.add(l, l.target); return l;
+}
+
+// Room shell: cut-away slab, tiled floor and back wall.
+const room = G(scene);
+box(room, M.dark, 0, -.22, 0, 19.4, .34, 7.4);
+for (let i = 0; i < 19; i++) for (let j = 0; j < 7; j++) box(room, M.floor, i - 9, -.03, j - 3, .985, .06, .985);
+box(room, M.ink, 0, 1.9, -3.6, 19.4, 3.8, .2);
+for (let i = 0; i < 12; i++) box(room, M.wall, -8.8 + i * 1.6, 1.95, -3.47, 1.57, 3.5, .08);
+box(room, M.steel, 0, 3.83, -3.6, 19.4, .06, .26); box(room, M.dark, 0, .12, -3.4, 19.4, .24, .08);
+for (const s of [-1, 1]) { box(room, M.ink, s * 9.6, 1.9, -2.4, .2, 3.8, 2.4); box(room, M.ink, s * 9.6, .3, 1.2, .2, .6, 4.8); }
+
+// 1. Evidence board. Two groups of notes fall as people leave the project.
+const board = G(room, -6.2, 2.05, -3.3);
+box(board, M.woodD, 0, 0, 0, 4.5, 2.9, .1); box(board, M.cork, 0, 0, .04, 4.28, 2.68, .06);
+const notes = [];
+function note(w, h, x, y, rot, paint, fall = null) {
+  const n = G(board, x, y, .09); n.rotation.z = rot; box(n, M.bone, 0, 0, 0, w, h, .012); print(n, w * .97, h * .97, 0, 0, .009, paint);
+  const pin = new THREE.Mesh(new THREE.SphereGeometry(.045, 20, 14), M.red); pin.position.set(0, h * .43, .05); pin.castShadow = true; n.add(pin);
+  notes.push({ n, x, y, rot, fall, h }); return n;
+}
+const bust = (g, w, h) => { // anonymous silhouette
+  g.fillStyle = "#D8D2C2"; g.fillRect(0, 0, w, h); g.fillStyle = "#39434E";
+  g.beginPath(); g.arc(w / 2, h * .38, w * .19, 0, TAU); g.fill(); g.beginPath(); g.ellipse(w / 2, h * .86, w * .36, h * .24, 0, 0, TAU); g.fill();
+};
+const tag = s => (g, w, h) => { bust(g, w, h * .8); g.fillStyle = "#EFE8D6"; g.fillRect(0, h * .78, w, h * .22); text(g, s, w / 2, h * .89, w * .125); };
+note(1.35, .95, 0, .62, -.02, (g, w, h) => { g.fillStyle = "#EFE8D6"; g.fillRect(0, 0, w, h); text(g, "PLANO A", w / 2, h * .4, w * .19); text(g, "JULHO 2022", w / 2, h * .72, w * .1, "#C2283B"); });
+note(.82, 1.05, -1.45, -.35, .05, tag("VILÃO"), 16);
+note(.82, 1.05, 0, -.62, -.03, tag("DIRETOR"), 21);
+note(.82, 1.05, 1.45, -.35, -.06, tag("ROTEIRO"), 21.6);
+const strings = [[-1.45, .1, 16], [0, -.17, 21], [1.45, .1, 21.6]].map(([x, y, t]) => ({ o: rod(board, M.red, [x * .3, .16, .16], [x, y, .16], .011), t }));
+spot(-6.2, 4.4, .6, -6.2, 1.9, -3.3, "#FFD9A0", 34, .62);
+for (const x of [-7.4, -5]) { cyl(room, M.brass, x, 3.62, -2.9, .09, .2, .15); halo(room, x, 3.5, -2.85, 1.1, "#FFB95E", .4); }
+
+// 2. Three director's chairs. Two stay dark until the key light switches on.
+const set = G(room, -1.2, 0, -.9);
+cyl(set, M.dark, 0, .04, 0, 2.2, .08); cyl(set, M.steel, 0, .085, 0, 2.13, .012);
+function chair(x, z, ry, label) {
+  const c = G(set, x, .09, z); c.rotation.y = ry;
+  for (const s of [-1, 1]) {
+    rod(c, M.wood, [-.34, .02, s * .26], [.34, .72, s * .26], .024); rod(c, M.wood, [.34, .02, s * .26], [-.34, .72, s * .26], .024);
+    box(c, M.wood, s * .37, .74, 0, .05, .05, .62); box(c, M.wood, s * .37, 1.0, 0, .07, .035, .6);
+    rod(c, M.wood, [s * .37, .74, -.26], [s * .37, 1.55, -.3], .024); rod(c, M.wood, [s * .37, .74, .25], [s * .37, 1.0, .25], .02);
+    box(c, M.wood, 0, .03, s * .28, .8, .04, .05);
+  }
+  box(c, M.canvas, 0, .73, 0, .72, .03, .52); box(c, M.canvas, 0, 1.38, -.29, .8, .32, .03);
+  print(c, .74, .27, 0, 1.38, -.27, (g, w, h) => { g.fillStyle = "#1B222C"; g.fillRect(0, 0, w, h); text(g, label, w / 2, h * .54, h * .5, "#F2E4BD"); });
+}
+chair(-1.02, .1, .3, "DIREÇÃO"); chair(0, -.45, 0, "DIREÇÃO"); chair(1.02, .1, -.3, "ELENCO");
+const key = spot(-1.2, 5.4, 2.8, -1.2, .7, -.9, "#FFF0D2", 0, .42);
+const lampRig = G(room, .95, 0, -2.4); // studio light on a stand
+for (let i = 0; i < 3; i++) rod(lampRig, M.steel, [0, .8, 0], [.42 * Math.cos(i * TAU / 3), .02, .42 * Math.sin(i * TAU / 3)], .018);
+rod(lampRig, M.steel, [0, .7, 0], [0, 2.6, 0], .024);
+const lampHead = G(lampRig, 0, 2.7, 0); lampHead.lookAt(-1.2, 1, 1); box(lampHead, M.dark, 0, 0, 0, .5, .44, .4);
+const lens = box(lampHead, glowMat("#FFE7B8"), 0, 0, .205, .4, .34, .01), lampHalo = halo(lampHead, 0, 0, .35, 2.2, "#FFD58F", 0);
+
+// 3. Producer's desk: cash, an unfinished script and a calendar.
+const desk = G(room, 3.2, 0, -.7);
+box(desk, M.wood, 0, .92, 0, 3.1, .1, 1.5); box(desk, M.woodD, 0, .84, 0, 2.95, .08, 1.36);
+for (const s of [-1, 1]) { box(desk, M.woodD, s * 1.1, .42, 0, .62, .8, 1.2); for (let i = 0; i < 3; i++) { box(desk, M.wood, s * 1.1, .18 + i * .25, .61, .54, .22, .02); box(desk, M.brass, s * 1.1, .19 + i * .25, .635, .16, .025, .03); } }
+const cash = [];
+for (let c = 0; c < 4; c++) for (let r = 0; r < 2; r++) for (let k = 0; k < 5 - (c + r) % 2; k++) {
+  const b = G(desk, -1.24 + c * .27, 1.0 + k * .062, -.32 + r * .5); b.rotation.y = (rng() - .5) * .12;
+  box(b, M.green, 0, 0, 0, .23, .056, .44); box(b, M.band, 0, 0, 0, .234, .06, .1); cash.push({ b, y: b.position.y, at: 36.4 + (c + r * 4) * .12 + k * .2 });
+}
+const pages = [];
+for (let i = 0; i < 9; i++) {
+  const p = G(desk, .35, .976 + i * .008, .16); box(p, M.bone, 0, 0, 0, .56, .006, .76);
+  const f = print(p, .55, .75, 0, .0045, 0, (g, w, h) => {
+    g.fillStyle = "#F3EDDE"; g.fillRect(0, 0, w, h);
+    if (i > 5) { text(g, "ROTEIRO", w / 2, h * .14, w * .13); for (let k = 0; k < 9; k++) { g.fillStyle = "#7B7F86"; g.fillRect(w * .14, h * (.26 + k * .06), w * (.45 + .27 * rng()), 7); } }
+    else { g.strokeStyle = "#C2283B"; g.lineWidth = 6; g.setLineDash([18, 14]); g.strokeRect(w * .12, h * .12, w * .76, h * .76); text(g, "?", w / 2, h * .5, w * .5, "#C2283B"); }
+  }); f.rotation.x = -Math.PI / 2; pages.push({ p, i, y: p.position.y });
+}
+const cal = G(desk, 1.12, .97, -.12); cal.rotation.y = -.22; box(cal, M.dark, 0, .02, 0, .78, .04, .4);
+const sheet = (m, a) => (g, w, h) => { g.fillStyle = "#F3EDDE"; g.fillRect(0, 0, w, h); g.fillStyle = "#C2283B"; g.fillRect(0, 0, w, h * .26); text(g, m, w / 2, h * .14, w * .15, "#fff"); text(g, a, w / 2, h * .57, w * .46); text(g, "2026", w / 2, h * .87, w * .12, "#5B626B"); };
+const back = G(cal, 0, .42, -.02); back.rotation.x = -.14; box(back, M.bone, 0, 0, -.01, .74, .78, .015); print(back, .72, .76, 0, 0, .002, sheet("DEZEMBRO", "18"));
+const flip = G(cal, 0, .81, .04); flip.rotation.x = -.14; const front = print(flip, .72, .76, 0, -.385, .012, sheet("MAIO", "1")); front.material.side = THREE.DoubleSide;
+rod(desk, M.brass, [-.18, .97, -.52], [-.18, 1.85, -.52], .02); rod(desk, M.brass, [-.18, 1.85, -.52], [.2, 1.98, -.3], .018);
+const shade = cyl(desk, M.ink, .24, 1.9, -.26, .08, .2, .24); shade.rotation.z = -.15; halo(desk, .24, 1.76, -.24, 1.5, "#FFB95E", .55);
+spot(3.45, 2.6, -.7, 3.3, .95, -.55, "#FFC988", 26, .95);
+
+// 4. Box-office towers. Height is proportional to dollars.
+const towers = G(room, 7, 0, -1.5), scale = 2.75 / 1224;
+box(towers, M.dark, 0, .06, 0, 3.5, .12, 1.7);
+const bars = [["EUA+CAN", 365, -1.05, M.blue, 51], ["MUNDO", 977, 0, M.red, 56], ["RECORDE", 1224, 1.05, M.steel, 58]].map(([n, v, x, m, at]) => {
+  const o = box(towers, m, x, .12, 0, .72, 1, .72), cap = box(towers, M.brass, x, .2, 0, .76, .03, .76);
+  print(towers, .8, .2, x, .24, .86, (g, w, h) => { g.fillStyle = "#0E141C"; g.fillRect(0, 0, w, h); text(g, n, w / 2, h * .54, h * .62, "#F2E4BD"); }).rotation.x = -.5;
+  return { o, cap, v, at };
+});
+spot(6.4, 5.2, 2.4, 7, 1, -1.5, "#D8EBFF", 70, .5);
+
+// 5. Verdict scale. The arm tips toward the audience score.
+const verdict = G(room, .9, 0, 1.75);
+cyl(verdict, M.woodD, 0, .06, 0, .5, .12, .58); cyl(verdict, M.brass, 0, .8, 0, .045, 1.4, .07);
+const beam = G(verdict, 0, 1.5, 0); box(beam, M.brass, 0, 0, 0, 1.9, .05, .07);
+const orb = new THREE.Mesh(new THREE.SphereGeometry(.09, 28, 20), M.brass); orb.castShadow = true; beam.add(orb);
+const pans = [[-1, M.red], [1, M.blue]].map(([s, m]) => {
+  const p = G(verdict); for (const a of [0, 1, 2]) rod(p, M.brass, [0, 0, 0], [.3 * Math.cos(a * TAU / 3), -.62, .3 * Math.sin(a * TAU / 3)], .007);
+  cyl(p, M.brass, 0, -.64, 0, .36, .035, .3); const n = s < 0 ? 4 : 8, discs = [];
+  for (let i = 0; i < n; i++) discs.push(cyl(p, m, 0, -.6 + i * .052, 0, .22, .045));
+  return { p, s, discs };
+});
+const vKey = spot(.9, 4.6, 4.2, .9, 1, 1.75, "#FFF0D2", 0, .36);
+
+const dust = (() => {
+  const n = 420, g = new THREE.BufferGeometry(), seed = Array.from({ length: n }, () => [rng() * 18 - 9, rng() * 3.8, rng() * 7 - 3.4, rng() * TAU]);
+  const a = new THREE.BufferAttribute(new Float32Array(n * 3), 3); g.setAttribute("position", a);
+  const o = new THREE.Points(g, new THREE.PointsMaterial({ map: falloff, color: "#FFE9C8", size: .03, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending }));
+  o.frustumCulled = false; scene.add(o);
+  return t => { seed.forEach(([x, y, z, p], i) => a.setXYZ(i, x + .12 * Math.cos(p + t * .4), (y + t * .04) % 3.8, z + .1 * Math.sin(p + t * .5))); a.needsUpdate = true; };
+})();
+
+// Camera poses: time, target, distance, azimuth, elevation. Drift fills the holds.
+const shots = [
+  [0, [1.0, .3, -.6], 25, -.62, .62], [7.2, [.6, .4, -.6], 21.5, -.42, .52],
+  [9.4, [-6.2, 1.85, -3.2], 11.2, .16, .07], [14.6, [-6.2, 1.9, -3.2], 10.3, -.02, .05],
+  [16, [-6.2, 1.5, -3.0], 10.6, -.1, .1], [25.2, [-6.1, 1.4, -3.0], 10.9, .2, .15],
+  [27.6, [-1.2, .95, -.9], 9.2, -.3, .16], [35.2, [-1.2, .95, -.9], 8.3, .14, .1],
+  [37, [2.7, 1.1, -.7], 5.2, -.34, .5], [40.6, [2.75, 1.1, -.7], 4.8, -.2, .46],
+  [42, [3.5, 1.05, -.5], 4.0, .02, .78], [45, [3.6, 1.05, -.5], 3.8, .06, .72],
+  [46.4, [4.25, 1.36, -.8], 4.3, -.12, .22], [49.4, [4.28, 1.38, -.8], 3.9, -.18, .2],
+  [51.6, [7, 1.5, -1.5], 9.0, -.3, .1], [61.4, [7, 1.62, -1.5], 8.2, .1, .06],
+  [63.6, [.9, 1.05, 1.75], 6.4, -.24, .12], [68.4, [.9, 1.05, 1.75], 5.8, .12, .1],
+  [72.5, [.5, .4, -.6], 21, .34, .5], [78, [.5, .4, -.6], 23, .46, .58],
+];
+function pose(t) {
+  let i = 0; while (i < shots.length - 2 && t >= shots[i + 1][0]) i++;
+  const [a, b] = [shots[i], shots[i + 1]], u = smootherstep(a[0], b[0], t);
+  const [x, y, z] = a[1].map((v, k) => lerp(v, b[1][k], u)), d = Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u)), az = lerp(a[3], b[3], u), el = lerp(a[4], b[4], u);
+  camera.position.set(x + d * Math.sin(az) * Math.cos(el), y + d * Math.sin(el), z + d * Math.cos(az) * Math.cos(el));
+  camera.lookAt(x, y, z); camera.fov = 40;
+}
+function animate(t) {
+  for (const { n, x, y, rot, fall, h } of notes) if (fall) {
+    const u = Math.max(0, t - fall), drop = Math.min(1, u / .85), land = -1.98 + .02;
+    n.position.set(x + .16 * Math.sin(u * 5) * (1 - drop), lerp(y, land, drop * drop), .09 + .75 * drop);
+    n.rotation.set(-Math.PI / 2 * ease(.4, 1, drop), 0, rot + .5 * drop * (x < 0 ? -1 : 1));
+  }
+  strings.forEach(({ o, t: at }) => o.visible = t < at);
+  const on = t < 28 ? 0 : (t < 28.12 || t > 28.24 ? 1 : .15); key.intensity = 130 * on; lampHalo.material.opacity = .75 * on; lens.material.color.set(on > .5 ? "#FFE7B8" : "#2A2F36");
+  cash.forEach(({ b, y, at }) => { const u = t < 10 || t > 70 ? 1 : ease(at, at + .35, t); b.visible = u > 0; b.position.y = y + .9 * (1 - u) ** 2; });
+  pages.forEach(({ p, i, y }) => { const u = i > 5 ? ease(41.4 + (8 - i) * .7, 42.3 + (8 - i) * .7, t) : 0; p.position.set(.35 - .72 * u, y + .3 * Math.sin(Math.PI * u) + .012 * u * (8 - i), .16 + .1 * u); p.rotation.y = u * (.12 + .1 * (8 - i)); });
+  flip.rotation.x = -.14 - 2.95 * ease(46.4, 47.5, t); flip.visible = t < 47.45;
+  bars.forEach(({ o, cap, v, at }) => { const h = Math.max(.02, v * scale * (t < 10 ? 1 : ease(at, at + 2.2, t))); o.scale.y = h; o.position.y = .12 + h / 2; cap.position.y = .135 + h; });
+  const tip = -.24 * ease(64.2, 66.2, t) - .02 * Math.sin((t - 66) * 3) * Math.exp(-Math.abs(t - 66) * .9); beam.rotation.z = tip;
+  pans.forEach(({ p, s, discs }) => { p.position.set(s * .92 * Math.cos(tip), 1.5 + s * .92 * Math.sin(tip), 0); discs.forEach((d, i) => d.visible = t > 63 + i * .16); });
+  vKey.intensity = 95 * ease(62, 63, t); dust(t);
+}
+
+// Large type sits above the model; captions sit below it.
+const white = "#F6F2E8", red = "#FF5264", gold = "#FFC66B";
+const heads = [
+  [.3, 3.6, "US$ 977 mi", "em um fim de semana", white], [3.6, 7.7, "40%", "de aprovação da crítica", red],
+  [9.4, 14.6, "Plano A", "anunciado em 2022", white], [16, 25.4, "Plano desfeito", "três saídas no projeto", red],
+  [28, 35.4, "Plano B", "anunciado em 2024", gold], [36.8, 41, "US$ 400–500 mi", "orçamento estimado", white],
+  [41.3, 45.3, "Incompleto", "o roteiro no início das filmagens", red], [46.2, 49.6, "+ 7 meses", "de maio para dezembro de 2026", gold],
+  [51.4, 56, "US$ 365 mi", "recorde nos EUA e Canadá", white], [56, 61.6, "US$ 977 mi", "no mundo, atrás só de um filme de 2019", white],
+  [71.5, 78.1, "Caso em aberto", "bilheteria até 20/12/2026", gold],
+];
+function overlay(st, t) {
+  const { ctx: g, W, H } = st;
+  let s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, "#05080ED9"); s.addColorStop(.3, "#05080E00"); s.addColorStop(.7, "#05080E00"); s.addColorStop(.86, "#05080EE0"); s.addColorStop(1, "#05080EF5");
+  g.fillStyle = s; g.fillRect(0, 0, W, H);
+  const fade = (a, b) => ease(a, a + .3, t) * (b > END ? 1 : 1 - ease(b - .25, b, t));
+  for (const [a, b, big, small, color] of heads) if (t >= a && t < b) {
+    const k = fade(a, b), y = 330 + 18 * (1 - ease(a, a + .45, t));
+    st.drawText(big, W / 2, y, { family: F, size: 142, weight: 800, align: "center", color, alpha: k, letterSpacing: -4, maxWidth: 920, role: "title" });
+    st.drawText(small, W / 2, y + 74, { family: F, size: 44, weight: 500, align: "center", color: "#CBD5DD", alpha: k, maxWidth: 900 });
+  }
+  if (t > 63 && t < 69) for (const [x, big, small, c, a] of [[290, "40%", "crítica", red, 63.2], [790, "83%", "público", "#7CCBFF", 64]]) {
+    const k = fade(a, 69);
+    st.drawText(big, x, 340, { family: F, size: 170, weight: 800, align: "center", color: c, alpha: k, letterSpacing: -5, role: "title" });
+    st.drawText(small, x, 414, { family: F, size: 46, weight: 500, align: "center", color: "#CBD5DD", alpha: k });
+  }
+  const cue = cues.find(([a, b]) => t >= a && (t < b || b === END));
+  if (cue) { // balanced two-line caption
+    const w = cue[2].split(" "); let cut = 1, best = 1e9;
+    for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (d < best) { best = d; cut = i; } }
+    [w.slice(0, cut), w.slice(cut)].forEach((l, i) => st.drawText(l.join(" "), W / 2, 1560 + i * 68, { family: F, size: 54, weight: 700, align: "center", color: white, alpha: fade(cue[0], cue[1] === END ? END + 1 : cue[1]), maxWidth: 930, shadowBlur: 10, role: "caption" }));
+  }
+}
+stage.start((t, st) => { animate(t); pose(t); world.renderToStage({ ctx: st.ctx, w: st.W, h: st.H, dpr: 1 }); overlay(st, t); });
+</script></body></html>
