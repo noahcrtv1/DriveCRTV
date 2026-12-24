@@ -1,0 +1,22 @@
+GPT代码生成视频技能包 (GPT-code-video-skills / video-code-studio)
+
+Third-Party Attributions & Notices:
+
+1. The 662-skill catalog, 10-category taxonomy, security grades, and 16 end-to-end
+   benchmark results in `resources/skills_catalog.json` and `references/00..10-*.md`
+   are curated and structured from:
+   - awesome-claude-video-skills (https://github.com/zhuyansen/awesome-claude-video-skills)
+   - Agent Skills Hub (https://agentskillshub.top/best/claude-video-skills/)
+
+2. Strict Video Replication Rules, Product/Performer/One-Sitting/Native-Audio Guardrails,
+   Deterministic Motion Standards, and Reusable Prompt Assembly Patterns in
+   `references/14-popost-strict-replication-rules.md` and
+   `references/15-popost-remake-prompts-and-templates.md` are independently distilled
+   and rewritten in Simplified Chinese with inspiration from:
+   - Popost (https://github.com/PopostAI/popost)
+   - Copyright CLIPCAT AI LTD
+   - Licensed under Apache License 2.0 with Popost Additional Commercial Terms
+     (https://github.com/PopostAI/popost/blob/main/LICENSE)
+   - Note: Only high-level video-replication methodology, engineering guardrails,
+     and generic prompt patterns are summarized here; no proprietary runtime code
+     or platform SaaS implementation from Popost is bundled.
