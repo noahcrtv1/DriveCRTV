@@ -1,0 +1,30 @@
+# Tudo da sua família fica aqui e nunca vai para o GitHub
+minha-familia/
+
+# Documentos soltos, por garantia
+*.ged
+*.gedcom
+*.pdf
+*.jpg
+*.jpeg
+*.heic
+*.webp
+*.tif
+*.tiff
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.wav
+*.mp4
+*.mov
+
+# Páginas montadas
+arvore.html
+arvore-*.html
+
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.claude/settings.local.json

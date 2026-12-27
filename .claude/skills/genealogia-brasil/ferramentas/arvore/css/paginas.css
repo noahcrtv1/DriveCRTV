@@ -1,0 +1,176 @@
+/* páginas: Histórias, Dúvidas, Documentos, Ano a ano, Resumo, barra de baixo, busca, painel e papel aberto */
+:root{--topo:66px;--preso:-4px;--vao:34px;--faixa:calc(54px + env(safe-area-inset-bottom))}
+
+/* Uma folha só: a margem vermelha fica no mesmo lugar em todas as páginas */
+.folha,.folha.larga{max-width:1340px}
+.pagina:focus-visible,:is(h2,h3)[tabindex="-1"]:focus-visible{outline:none;box-shadow:none}
+/* Rótulo da margem que fica preso no alto enquanto a parte dele passa */
+.mgA{position:absolute;z-index:1;top:0;bottom:0;right:calc(100% + var(--vao) + 18px);width:calc(var(--m) - 18px);text-align:right;pointer-events:none}
+.mgA>*{position:sticky;top:calc(var(--preso) - 4px);display:block;margin-top:-14px;padding-top:14px;background:#fff;font:700 24px/1.15 var(--tit);color:var(--azul);padding-bottom:3px}
+.mgA small{display:block;font:13px/1.3 var(--corpo);color:var(--cinza)}
+
+/* Guia: a lista das partes de uma página comprida */
+.guia summary{font-size:17px;font-weight:700;margin:0 0 6px}
+@media (min-width:1000px){.guia summary{list-style:none;pointer-events:none}.guia summary::-webkit-details-marker{display:none}}
+.guiaD{border-top:1.4px solid var(--azul);border-bottom:1px solid var(--pauta);padding:11px 0 14px;margin-bottom:40px}
+.guiaD ol{columns:3;column-gap:34px}
+.guiaD li{display:grid;grid-template-columns:26px minmax(0,1fr);break-inside:avoid;align-items:baseline;padding:3px 0;line-height:1.35}
+.guiaD b{font:700 18px/1.2 var(--tit);color:var(--azul)}
+.guiaD .lk,.tresD .lk{text-decoration-color:#9fb3d9}.guiaD .lk:hover,.tresD .lk:hover{text-decoration-color:currentColor}
+.duvidas>li{scroll-margin-top:calc(var(--topo) + 24px)}
+
+/* Histórias: texto à esquerda, as partes da história à direita */
+.indiceH button{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.histA{display:grid;grid-template-columns:minmax(0,1fr) 270px;column-gap:56px;scroll-margin-top:calc(var(--topo) + 18px)}
+.histA>*{grid-column:1;min-width:0}
+.histA .partesH{grid-column:2;grid-row:1/span 3;align-self:start;position:sticky;top:calc(var(--preso) + 18px);max-height:calc(100vh - var(--topo) - var(--faixa) - 36px);overflow-y:auto;padding-top:9px;border-top:1.4px solid var(--azul)}
+.partesH li button{display:grid;grid-template-columns:58px minmax(0,1fr);gap:9px;width:100%;padding:5px 6px 5px 0;line-height:1.3;font-size:15px;align-items:baseline;border-radius:3px}
+.partesH li b{font:700 16px/1.2 var(--tit);color:var(--azul);text-align:right}
+.partesH li button:hover{background:#eef3fc}
+.partesH li button[aria-current]{background:linear-gradient(90deg,transparent,#fff6bf 14px)}
+.voltaH{margin-top:12px;padding:6px 0;font-size:15px}
+.capH{scroll-margin-top:calc(var(--topo) + 18px)}
+.proxH{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Ano a ano: a régua anda junto com a lista */
+.tempoF{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:38px;align-items:start}
+.tempoF>*{grid-column:1;min-width:0}
+.tempoF .reguaC{grid-column:2;grid-row:1/span 3;align-self:stretch}
+.tempoF .regua{position:sticky;top:calc(var(--preso) + 16px);flex-direction:column;gap:0;height:min(calc(100vh - var(--topo) - var(--faixa) - 34px),720px);margin:0;border:0;border-left:1.4px solid var(--azul);margin-left:44px}
+.tempoF .regua button{flex:1;flex-direction:row;justify-content:flex-start;align-items:center;min-height:0}
+.tempoF .regua button[aria-current]{background:#fff6bf}
+.tempoF .pilha{flex-direction:row;align-items:center;height:100%;padding:0 0 0 3px;gap:1.4px}
+.tempoF .pilha i{width:clamp(3px,calc((200px - var(--alto)*1.4px)/var(--alto)),9px);height:min(62%,12px);flex:none}
+.tempoF .regua em{top:50%;left:auto;right:calc(100% + 7px);translate:0 -50%;font-size:13px;font-style:normal;line-height:1}
+.tempoF .regua em.meio{color:#6d7486;font-size:12px}
+.tempoF .regua button:disabled em{display:none}
+.tempoF .regua button[aria-current] em{color:var(--azul);font-weight:700}
+.tempo{padding-top:0}
+.tempo .anoG{position:relative;padding:11px 0 12px;margin:0;border-top:1px solid var(--pauta);scroll-margin-top:calc(var(--topo) - 2px)}
+.anoG .mgA{top:11px;bottom:6px}
+.tempo .anoG li{position:relative;padding:0;margin:0;border:0}
+.tempo .anoG li+li{margin-top:15px}
+.dia{position:absolute;right:calc(100% + var(--vao) + 18px);top:4px;width:max-content;max-width:calc(var(--m) - 18px);text-align:right;font-size:13px;line-height:1.3;color:var(--cinza)}
+.anoG li:first-child .dia{top:29px}
+.anoG li:first-child:has(.dia) .ev{min-height:46px}
+.ev .selo{width:132px;height:76px}
+
+/* Documentos: cada foto no seu formato, em fileiras da mesma altura */
+.filtros .escolhas{display:flex;flex-wrap:wrap;gap:10px 22px}
+.filtros{gap:12px 22px}
+.filtros select{height:38px;margin-left:4px;max-width:260px}
+.achou{margin:-6px 0 20px}.achou .lk{margin-left:6px}
+.epoca{position:relative;padding-bottom:34px}
+.epoca+.epoca{border-top:1px solid var(--pauta);padding-top:22px}
+.epoca+.epoca .mgA{top:22px}
+.galeria{display:flex;flex-wrap:wrap;gap:24px 22px}
+.galeria::after{content:"";flex:1000 0 0}
+.papel{width:auto;flex:var(--p) 1 calc(var(--p)*122px);max-width:calc(var(--p)*180px)}
+.papel .ft{height:auto;aspect-ratio:var(--p)}
+.papel .lg{padding-top:8px}
+.sub{margin-top:14px;border-top:1.4px solid var(--azul);padding-top:14px}
+.pagina>.folha>.lista{columns:2;column-gap:40px}.pagina>.folha>.lista li{break-inside:avoid}
+
+/* Resumo: uma casa para cada pessoa, da mais nova para a mais antiga */
+.tamanho{margin:0 0 12px}
+#aba-resumo .tamanho .ln{margin:0;padding:4px 0;min-height:27px}
+#aba-resumo .tamanho .mg{font:16px/19px var(--corpo);color:var(--texto);padding:0;top:1px}
+.casasR{display:flex;flex-wrap:wrap;gap:5px 4px}
+.cs{cursor:pointer;line-height:0}.cs .amostra{width:25px;height:15px;pointer-events:none}.cs .amostra text{display:none}
+.cs:hover .amostra{outline:2px solid var(--marca);outline-offset:1px}
+.tintR{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin-bottom:44px}.tintR li{display:flex;align-items:center;gap:8px;padding:0}.tintR .amostra text{display:none}
+#aba-resumo .ln>div>.dtx{max-width:none}
+#aba-resumo .firme{display:flex;gap:3px;height:20px;margin:14px 0 12px}
+#aba-resumo .firme,.chaves{--t:#3b4a70;--c:#cdd5e6}.chaves .t0{--t:#3b4a70;--c:#cdd5e6}
+#aba-resumo .firme i{flex:1 1 0}#aba-resumo .firme .n-provado{background:var(--t)}#aba-resumo .firme .n-certo{background:var(--t);box-shadow:inset 0 0 0 3.5px var(--c)}#aba-resumo .firme .n-provavel{background:var(--c)}#aba-resumo .firme .n-familia{border:1.5px solid var(--t)}
+.chaves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 26px}
+.chaves .amostra{margin-bottom:7px}.chaves .nu{display:inline;font-size:26px;padding:0 7px 0 0}
+.chaves h4{display:inline;font-size:16px}.chaves p{font-size:14.5px;line-height:1.4;color:var(--cinza);margin-top:3px}
+.tresD{margin:8px 0 14px;counter-reset:d}.tresD li{padding:5px 0 5px 28px;position:relative;font-size:17px}
+.tresD li::before{counter-increment:d;content:counter(d);position:absolute;left:0;top:3px;font:700 20px/1.35 var(--tit);color:var(--azul)}
+.ramos{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 30px}
+.lados,.saiu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.saiu{grid-template-columns:repeat(3,minmax(0,1fr))}
+.antigo{align-content:start}
+
+/* Painel: a tira do alto fica branca quando a ficha rola, e o Fechar não tapa mais o texto */
+.ptopo{position:absolute;z-index:2;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:0 16px 0 84px;pointer-events:none}
+.rolou .ptopo{border-bottom:1px solid var(--pauta);background:linear-gradient(var(--margem),var(--margem)) 64px 0/1.4px 100% no-repeat,#fff}
+.ptopo .fecha{position:static;flex:none;pointer-events:auto}
+.pnome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--azul)}
+.rolou .pnome{pointer-events:auto}
+.irP{display:flex;flex-wrap:wrap;gap:2px 16px;margin:-8px 0 16px;font-size:15px}.irP button{padding:4px 0}
+.irP .lk{text-decoration-color:#9fb3d9}.irP .lk:hover{text-decoration-color:currentColor}
+
+/* Papel aberto: ao lado da foto, uma coluna só, com a explicação primeiro */
+.vcorpo.semf{background:#fff}
+@media (max-width:1699px){.vcorpo:not(.deitada):not(.semf) .vtexto{display:flex;flex-direction:column;gap:24px}.vcorpo:not(.deitada):not(.semf) .expl{order:-1}.vcorpo:not(.deitada):not(.semf) .vtexto>*{max-width:620px}.vcorpo:not(.deitada):not(.semf) .trans{border:0;padding:0;margin:0}}
+
+/* Barra de baixo entre o celular e o computador */
+@media (min-width:760px) and (max-width:900px){.abas button{padding:0 9px;font-size:15px}}
+
+@media (max-width:1180px){
+  .histA{grid-template-columns:minmax(0,1fr) 230px;column-gap:40px}
+  .chaves{grid-template-columns:repeat(3,minmax(0,1fr))}.ramos,.saiu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vcorpo .vtexto{display:flex;flex-direction:column;gap:22px}.vcorpo .expl{order:-1}.vcorpo .trans{margin:0}
+}
+@media (max-width:999px){
+  .histA{display:block}.partesH{position:static!important;max-height:none!important;margin:20px 0 6px;border-bottom:1px solid var(--pauta);padding-bottom:8px}
+  .guia summary{margin:0;padding:4px 0}
+  .guiaD ol{columns:2}
+  /* a régua fica em pé no começo; ao rolar, sobe para trás do título e deixa só o pé à mostra */
+  .tempoF{display:block}
+  .tempoF .reguaC{position:sticky;z-index:5;top:calc(var(--preso) + 58px - var(--alto)*7px - 42px);background:linear-gradient(var(--margem),var(--margem)) var(--m) 0/1.4px 100% no-repeat,#fff;margin:0 0 8px calc(0px - var(--m) - var(--vao));padding:0 0 27px calc(var(--m) + var(--vao))}
+  .tempoF .regua{position:relative;top:auto;flex-direction:row;gap:3px;height:calc(var(--alto)*7px + 14px);border-left:0;border-bottom:1.4px solid var(--azul);margin:0;max-height:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .tempoF .regua button{flex-direction:column;justify-content:flex-end;align-items:stretch;min-height:44px}
+  .tempoF .pilha{flex-direction:column-reverse;height:auto;padding:0 0 3px;gap:1.5px}
+  .tempoF .pilha i{width:min(100%,15px);height:5.5px}
+  .tempoF .regua em{top:100%;right:auto;left:50%;translate:-50% 6px;font-size:14px}
+  .tempoF .regua em.meio{display:none}.tempoF .regua [data-longe="1"] em{visibility:hidden}
+  .tempoF .regua button[aria-current] em{display:block;z-index:1;background:var(--azul);color:#fff;font-size:14px;padding:3px 6px;border-radius:3px;translate:-50% 3px}
+  .tempo .anoG{scroll-margin-top:calc(var(--topo) + 62px)}
+  .anoG .mgA>*{top:calc(var(--preso) + 56px)}
+}
+
+@media (max-width:759px){
+  :root{--topo:56px;--preso:-2px;--vao:14px;--faixa:calc(50px + env(safe-area-inset-bottom))}
+  /* as abas cabem na tela, sem rolar */
+  .abas{overflow:visible;justify-content:space-between;width:100%}
+  .abas button{display:grid;place-items:center;text-align:center;padding:0 1vw;font-size:clamp(12px,3.35vw,15px);line-height:1.08;letter-spacing:-.005em}
+  .abas [data-aba=tempo]{white-space:normal;width:calc(2.7em + 2vw)}
+  .bt{height:40px}.topo{padding:8px 12px}
+  #bBuscar span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mg small{font-size:12px;line-height:1.2}.mg{max-width:50px}
+  .mgA{right:calc(100% + 18px);width:50px}.mgA>*{font-size:17px}.mgA small{font-size:12px;line-height:1.2}
+  .chips{max-width:calc(100vw - 72px)}.chips button{height:40px;border-radius:20px}
+  .filtros .escolhas{display:grid;gap:8px;width:100%}
+  .filtros label{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}
+  .filtros select{height:40px;max-width:none;width:100%;margin:0;font-size:16px}
+  .guiaD ol{columns:1}.guiaD li{padding:8px 0}.guiaD{padding:8px 0;margin-bottom:28px}.guia summary{padding:8px 0}
+  .partesH li button{grid-template-columns:52px minmax(0,1fr);padding:10px 4px 10px 0;font-size:16px}
+  .voltaH{padding:10px 0;margin:0}.proxH .bt{min-height:42px}
+  .linhaH .mg small{font-size:12px}
+  .indiceH button{grid-template-columns:minmax(0,1fr)}
+  .pagina .pessoa{padding:5px 0;min-height:40px}.pagina .pessoa:has(small){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px}.pagina .pessoa small{grid-column:2}
+  .tempoF .regua{gap:1px}.tempoF .regua em{font-size:12.5px}.tempoF .regua :is([data-longe="2"],[data-longe="3"],[data-longe="4"]) em{visibility:hidden}.tempoF .reguaC{box-shadow:-14px 0 #fff}
+  .dia{right:calc(100% + 18px);max-width:50px;font-size:12px;line-height:1.2}.anoG li:first-child .dia{top:23px}.anoG li:first-child:has(.dia) .ev{min-height:54px}
+  .ev .selo{width:80px;height:50px}
+  .ev .tit{line-height:1.3}button.tit{padding:7px 0;margin:-7px 0}.nomezinho{min-height:30px;font-size:15px;padding:2px 0}.ev .quem{gap:0 16px;margin:3px 0 0;grid-column:1/-1}.ev>.selo{grid-row:1}
+  .tempo .anoG li+li{margin-top:10px}
+  /* galeria em duas colunas */
+  .galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.galeria::after{content:none}
+  .papel{max-width:none;min-width:0}.papel .ft{aspect-ratio:1.42}.papel .lg{grid-template-columns:auto 1fr;gap:0 8px;padding-top:6px;font-size:14.5px}.papel .lg>span:nth-child(2){grid-column:1/-1;grid-row:2}.papel .lg b{font-size:18px}
+  .papel .tintas{justify-self:start}
+  .epoca .mgA>*{line-height:1.05}
+  .pagina>.folha>.lista{columns:1}.lista button{padding:9px 0}
+  #aba-resumo .tamanho .mg{font-size:12px;line-height:13px;top:5px;max-width:54px;letter-spacing:-.01em}#aba-resumo .tamanho li:first-child .mg{top:0}
+  #aba-resumo .tamanho .ln{padding:4px 0}.casasR{gap:4px}.cs .amostra{width:25px;height:16px}
+  .tintR{gap:7px 18px}
+  .chaves{grid-template-columns:1fr;gap:12px}.chaves li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}.chaves .amostra{margin-top:7px}
+  .ramos,.lados,.saiu{grid-template-columns:1fr}
+  .ptopo{height:58px;padding:0 10px 0 66px}.rolou .ptopo{background:linear-gradient(var(--margem),var(--margem)) 52px 0/1.4px 100% no-repeat,#fff}.fecha{height:40px}
+  .fatos li>b small{font-size:12px}
+  .irP{gap:0 12px;margin:-10px 0 10px;font-size:14px;letter-spacing:-.005em}.irP button{min-height:40px}
+  .vbt{width:100%}.vbt button{height:40px}.vbt [data-vfecha]{margin-left:auto}
+  .zoomF button{height:40px}
+  .busca-topo{gap:8px;padding:0 6px 0 14px}.busca-topo input::placeholder{font-size:13.8px}
+}

@@ -1,0 +1,125 @@
+{
+ "historias": [
+  {
+   "slug": "a-viagem-de-lucas",
+   "titulo": "A viagem de Lucas Aroeira",
+   "resumo": "Um menino de dez anos sai de Vicenza com os pais e vai parar entre as parreiras do sul do Brasil.",
+   "anos": "1908 a 1927",
+   "lugar": "Vicenza e Caxias do Sul",
+   "quem": [
+    [
+     14,
+     "o menino"
+    ],
+    [
+     28,
+     "o pai"
+    ]
+   ],
+   "liga": [
+    14,
+    28
+   ],
+   "blocos": [
+    {
+     "t": "cap",
+     "data": "1908",
+     "tit": "O navio"
+    },
+    {
+     "t": "p",
+     "x": [
+      "Em setembro de 1908, um navio trouxe a família Aroeira. A [[chegada-1908-familia-aroeira|lista de chegada]] conta quem eram: Guido, marceneiro, 38 anos, Gema, 34, e Lucas, 10.",
+      "Ninguém sabe quanto tempo durou a viagem. A lista só tem a data da chegada."
+     ]
+    },
+    {
+     "t": "saiba",
+     "tit": "O que é uma lista de chegada",
+     "x": [
+      "Era o papel que o porto fazia com os nomes de quem descia do navio. Costuma dizer a idade, o ofício e a cidade de onde a pessoa vinha."
+     ]
+    },
+    {
+     "t": "cap",
+     "data": "1909",
+     "sub": "janeiro",
+     "tit": "A carta"
+    },
+    {
+     "t": "p",
+     "x": [
+      "Quatro meses depois, Guido escreveu para o irmão. A carta voltou para o Brasil muitos anos mais tarde. Hoje quem guarda é Clara, e foi Lúcia quem leu em voz alta para a família."
+     ]
+    },
+    {
+     "t": "cita",
+     "x": [
+      "Caro irmão, chegamos com saúde. A terra é boa e a madeira é muita. O Lucas já me ajuda na oficina."
+     ],
+     "de": "Carta de Guido Aroeira, 10 de janeiro de 1909",
+     "doc": "carta-1909-guido"
+    },
+    {
+     "t": "cap",
+     "data": "1927",
+     "tit": "O casamento"
+    },
+    {
+     "t": "p",
+     "x": [
+      "Aos 29 anos, Lucas casou com Ofélia Araucária. No [[casamento-1927-lucas-e-ofelia|registro]], ele ainda assinou Luca."
+     ]
+    },
+    {
+     "t": "linha",
+     "nomes": [
+      "Lucas",
+      "Guido"
+     ],
+     "l": [
+      {
+       "data": "1908",
+       "h": 1,
+       "x": "Chega ao Brasil, com dez anos.",
+       "como": "Está na lista de chegada."
+      },
+      {
+       "data": "1909",
+       "h": 2,
+       "x": "Diz na carta que o filho já trabalha com ele.",
+       "como": "Está na carta."
+      },
+      {
+       "data": "1920",
+       "h": 1,
+       "duv": true,
+       "fraco": true,
+       "x": "Teria aberto a própria oficina.",
+       "como": "A família conta. Falta um papel."
+      },
+      {
+       "data": "1927",
+       "h": 1,
+       "x": "Casa com Ofélia.",
+       "como": "Está no registro de casamento."
+      }
+     ]
+    }
+   ],
+   "firme": [
+    "A data da chegada, os nomes e as idades.",
+    "O casamento de 1927."
+   ],
+   "lado": [
+    "A oficina de Lucas, por volta de 1920."
+   ],
+   "falta": [
+    "O batismo de Lucas, em Vicenza."
+   ],
+   "fontes": [
+    "Lista de chegada de 1908, carta de 1909 e registro de casamento de 1927. Tudo inventado para este exemplo."
+   ]
+  }
+ ]
+}

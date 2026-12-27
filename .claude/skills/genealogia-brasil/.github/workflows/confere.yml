@@ -1,0 +1,24 @@
+name: Confere
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  confere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Dado pessoal, links e roteiros
+        run: python3 ferramentas/confere.py
+      - name: Testes das ferramentas
+        run: python3 -m unittest discover -s testes -p "teste_*.py"
+      - name: Teste da árvore em HTML
+        run: python3 -m unittest discover -s ferramentas/arvore -p "teste_*.py"

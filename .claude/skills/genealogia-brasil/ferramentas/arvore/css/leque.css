@@ -1,0 +1,82 @@
+/* Leque: quatro folhas de caderno em volta de uma pessoa */
+#svgLeque .folha,.amostra-l .folha{fill:color-mix(in srgb,var(--c) 26%,#fff)}
+#svgLeque .pauta-l{fill:none;stroke:color-mix(in srgb,var(--c) 78%,#fff);stroke-width:1}
+#svgLeque .eixo{stroke-width:1.5;stroke-linecap:round}
+#svgLeque .casa,.amostra-l .casa{stroke:none}
+#svgLeque .disco{fill:var(--f);transition:fill .18s}
+#svgLeque .casa.n-provado,#svgLeque .casa.n-certo,.amostra-l .n-provado,.amostra-l .n-certo{fill:var(--t)}
+#svgLeque .casa.n-provavel,.amostra-l .n-provavel{fill:color-mix(in srgb,var(--c) 90%,var(--t))}
+#svgLeque .casa.n-familia,.amostra-l .n-familia{fill:#fff;stroke:var(--t);stroke-width:1.2}
+#svgLeque .casa.n-pista,.amostra-l .n-pista{stroke:color-mix(in srgb,var(--t) 55%,#fff);stroke-width:.9}
+#svgLeque .casa.n-falta,#svgLeque .casa.n-vazia{fill:transparent;stroke:none}
+#svgLeque .cel:has(.n-vazia){cursor:grab}
+.risca{fill:color-mix(in srgb,var(--c) 92%,var(--t))}
+.filete{fill:none;stroke:#fff;stroke-opacity:.62;stroke-width:1;pointer-events:none}
+.segue{fill:none;stroke:var(--t);stroke-width:3;stroke-linecap:round;pointer-events:none}
+.broto-l{pointer-events:none}
+.broto-l circle{fill:#fff;stroke:var(--t);stroke-width:1.1;stroke-opacity:.6}
+.broto-l .alvo{fill:transparent!important;stroke:none!important;pointer-events:all}
+.broto-l.grande circle{stroke-width:.7;stroke-opacity:.9}
+.broto-l text{font-family:var(--corpo);font-weight:700;fill:var(--f)}
+#svgLeque .cel:hover .broto-l circle,#svgLeque .aceso .broto-l circle{fill:var(--marca);stroke:var(--capa);stroke-opacity:1}
+
+#svgLeque .mundo path,#svgLeque .broto-l circle{vector-effect:non-scaling-stroke}
+
+/* Letra */
+#svgLeque .rot text{letter-spacing:-.003em}
+#svgLeque .rot.leve text{font-weight:400}
+#svgLeque .rot.n-pista text{stroke-width:.28em;paint-order:stroke}
+#svgLeque .rot.chega{animation:aparece .22s both}
+#svgLeque .rotulos,#svgLeque .letreiro,#svgLeque .miolo,#svgLeque .marca,#svgLeque .folhas,#svgLeque .regua-l{pointer-events:none}
+#svgLeque .ladoT{font-family:var(--tit);font-weight:700;fill:var(--azul)}
+#svgLeque .folhaT{font-family:var(--tit);font-weight:700;fill:var(--f)}
+#svgLeque .gera{font-family:var(--corpo);fill:var(--cinza);paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
+#svgLeque .gera.ativa{font-weight:700;fill:var(--capa)}
+.faixa-l{fill:#fff;stroke:var(--pauta);stroke-width:1}
+#svgLeque .mt{font-family:var(--tit);font-weight:700;fill:#fff}
+#svgLeque .mn{font-family:var(--corpo);fill:#fff}
+#svgLeque .mn.dc{fill-opacity:.8}
+#svgLeque .mn.b{font-weight:700}
+.selo-l rect{fill:#fff}.selo-l .fil{fill:none;stroke:var(--capa);stroke-width:.9}
+.s-provavel rect{fill-opacity:.55}.s-familia rect,.s-pista rect{fill:none;stroke:#fff;stroke-width:1.2}.s-pista path{stroke:#fff;stroke-width:1.1;fill:none}
+
+/* Acender: o caminho ganha marca-texto e o resto recua */
+#svgLeque .cel,#svgLeque .rot{transition:opacity .16s}
+#svgLeque.foco .cel:not(.aceso){opacity:.34}
+#svgLeque.foco .rot:not(.aceso){opacity:.55}
+#svgLeque.foco .rotulos{opacity:1}
+#svgLeque.foco.fixo .cel:not(.aceso){opacity:.56}
+#svgLeque.foco.fixo .rot:not(.aceso){opacity:.86}
+#svgLeque .halo{fill:var(--marca);stroke:var(--marca);stroke-width:5;stroke-linejoin:round;animation:aparece .14s both}
+#svgLeque .halo.alvo{stroke-width:8}
+#svgLeque .cel:focus-visible .casa{stroke:var(--capa);stroke-width:2.6}
+#svgLeque.abrindo .marca,#svgLeque.abrindo .broto-l{opacity:0}
+body.miolo-a-vista[data-modo=leque] #dica{display:none}
+
+/* Botão junto do miolo, caminho de volta e cartão do celular */
+body:not([data-modo=leque]) .lq-fora{display:none!important}
+#lequeAbre{position:absolute;left:0;top:0;height:34px;padding:0 15px;border-radius:4px;background:var(--marca);border:1px solid var(--capa);color:var(--capa);font-size:15px;font-weight:700;white-space:nowrap}
+#lequeAbre:hover{background:#ffdf5c}
+#lequeVolta{position:absolute;left:22px;top:10px;max-width:min(400px,31vw);font-size:15px;line-height:1.35}
+#lequeVolta ol{display:flex;flex-wrap:wrap;margin-top:7px}
+#lequeVolta li{display:flex;align-items:center;color:var(--f);font-weight:700;padding:3px 0}
+#lequeVolta li:not(:last-child)::after{content:"";width:5px;height:5px;border:solid var(--cinza);border-width:1.3px 1.3px 0 0;rotate:45deg;margin:1px 10px 0 6px}
+#lequeVolta li button{color:var(--azul);font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#lequeCartao{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--t);padding:14px 16px 14px 18px;line-height:1.35;font-size:15px}
+#lequeCartao h2{font-size:23px;line-height:1.1;color:var(--f);padding-right:74px;margin-bottom:4px}
+#lequeCartao .nv{display:flex;align-items:center;gap:8px;margin-top:4px}
+#lequeCartao .x{position:absolute;top:4px;right:8px;height:40px;padding:0 8px;color:var(--azul);font-size:14px}
+#lequeCartao .ac{display:flex;gap:8px;margin-top:11px}
+#lequeCartao .bt{height:40px;flex:1;justify-content:center;font-size:15px}
+#lequeCartao .bt[data-raiz]{background:var(--marca);border-color:var(--capa);color:var(--capa);font-weight:700}
+.amostra-l{width:30px;height:18px;flex:none;display:block}
+body:not(.leque-corta) .legenda .segue-li,body:not(.leque-sem-nomes) .legenda .tint-l{display:none}
+@media (max-width:759px){
+  .com-cartao .zoom{display:none}
+  body[data-modo=leque] .legenda[open]{border:0;background:none;padding:0 6px}
+  body[data-modo=leque] .legenda[open] #legendaCorpo{position:absolute;right:0;top:calc(100% + 8px);width:max-content;background:#fff;border:1px solid #9fb3d9;border-radius:4px;padding:8px 14px 10px}
+  #lequeVolta{left:0;right:0;top:0;max-width:none;height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#fff;z-index:2}
+  #lequeVolta .bt{flex:none}
+  #lequeVolta ol{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;min-width:0}#lequeVolta ol::-webkit-scrollbar{display:none}
+  #lequeVolta li{white-space:nowrap}#lequeVolta li button{min-height:40px}
+}

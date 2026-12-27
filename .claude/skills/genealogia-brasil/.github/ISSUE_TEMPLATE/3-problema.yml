@@ -1,0 +1,15 @@
+name: Algo não funcionou
+description: Comando, script ou texto com erro
+title: "Problema: "
+labels: ["problema"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Tire nomes e códigos da sua família** da mensagem de erro antes de colar."
+  - type: textarea
+    id: oque
+    attributes: { label: O que você fez e o que aconteceu }
+    validations: { required: true }
+  - type: input
+    id: onde
+    attributes: { label: Computador e programa, placeholder: "Windows 11, Claude no aplicativo" }

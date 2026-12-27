@@ -1,0 +1,84 @@
+{
+ "lugares": [
+  {
+   "slug": "ouro-preto",
+   "nome": "Ouro Preto",
+   "regiao": "Minas Gerais",
+   "lat": -20.3856,
+   "lon": -43.5035,
+   "nota": null
+  },
+  {
+   "slug": "juiz-de-fora",
+   "nome": "Juiz de Fora",
+   "regiao": "Minas Gerais",
+   "lat": -21.7609,
+   "lon": -43.3502,
+   "nota": null
+  },
+  {
+   "slug": "sao-paulo",
+   "nome": "São Paulo",
+   "regiao": "São Paulo",
+   "lat": -23.5505,
+   "lon": -46.6333,
+   "nota": null
+  },
+  {
+   "slug": "campinas",
+   "nome": "Campinas",
+   "regiao": "São Paulo",
+   "lat": -22.9056,
+   "lon": -47.0608,
+   "nota": null
+  },
+  {
+   "slug": "curitiba",
+   "nome": "Curitiba",
+   "regiao": "Paraná",
+   "lat": -25.4284,
+   "lon": -49.2733,
+   "nota": null
+  },
+  {
+   "slug": "caxias-do-sul",
+   "nome": "Caxias do Sul",
+   "regiao": "Rio Grande do Sul",
+   "lat": -29.1678,
+   "lon": -51.1794,
+   "nota": null
+  },
+  {
+   "slug": "recife",
+   "nome": "Recife",
+   "regiao": "Pernambuco",
+   "lat": -8.0476,
+   "lon": -34.877,
+   "nota": null
+  },
+  {
+   "slug": "manaus",
+   "nome": "Manaus",
+   "regiao": "Amazonas",
+   "lat": -3.119,
+   "lon": -60.0217,
+   "nota": null
+  },
+  {
+   "slug": "guimaraes",
+   "nome": "Guimarães",
+   "regiao": "Portugal",
+   "lat": 41.4425,
+   "lon": -8.2918,
+   "nota": "Ponto aproximado: os papéis dizem a cidade, mas não a freguesia."
+  },
+  {
+   "slug": "vicenza",
+   "nome": "Vicenza",
+   "regiao": "Itália",
+   "lat": 45.5455,
+   "lon": 11.5354,
+   "nota": null
+  }
+ ]
+}

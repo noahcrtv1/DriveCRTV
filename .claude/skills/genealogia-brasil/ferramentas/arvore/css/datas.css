@@ -1,0 +1,128 @@
+/* Datas: a página do caderno. À esquerda da margem vermelha, o ano marcado; à direita, uma linha por vida. */
+:root{--dtL:296px}
+.dt-lei{position:absolute;left:0;top:0;bottom:0;width:var(--dtL);padding:0 0 0 22px;display:flex;flex-direction:column;background:#fff;border-right:1.4px solid var(--margem)}
+.dt-area{position:absolute;left:var(--dtL);right:0;top:0;bottom:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dt-area.mira{cursor:pointer}.dt-area.arrastando{cursor:grabbing}
+.dt-svg{position:absolute;left:0;top:0;display:block}
+
+/* O ano, em número grande, e quem vivia */
+.dt-anoG{display:flex;align-items:center;margin-left:-8px}
+.dt-num{font:700 92px/1 var(--tit);color:var(--azul);letter-spacing:-.01em;min-width:200px;text-align:center;font-variant-numeric:lining-nums}
+.dt-anoG button{width:28px;height:64px;display:grid;place-items:center;border-radius:4px;color:var(--azul)}
+.dt-anoG button:hover{background:#eef3fc}
+.dt-anoG svg{width:11px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt-ct span{white-space:nowrap}.dt-ct{font-weight:700;font-size:18px;line-height:1.3;padding-right:18px;margin-top:2px}
+.dt-ct small{display:block;font-weight:400;font-size:14.5px;line-height:1.4;color:var(--cinza);margin-top:4px}
+.dt-1,.dt-mais{display:none}
+.dt-rolo{flex:1;min-height:0;overflow-y:auto;margin-top:12px;padding:0 14px 12px 0;overscroll-behavior:contain;scrollbar-width:thin}
+.dt-rolo section{border-top:1px solid var(--pauta);padding:8px 0 10px}
+.dt-rolo h4{font-size:14.5px;color:var(--azul);margin-bottom:3px;line-height:1.35}
+.dt-rolo button{display:flex;gap:9px;align-items:baseline;width:100%;padding:2px 4px 2px 0;font-size:14.5px;line-height:1.35;border-radius:3px}
+.dt-rolo button:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dt-rolo i{width:9px;height:9px;border-radius:5px;flex:none;border:1.6px solid var(--t);background:#fff}
+.dt-rolo .ch,.dt-rolo .ct i{background:var(--t)}
+.dt-rolo .tv i{border-color:var(--c);background:var(--c)}
+.dt-rolo em{font-style:normal}.dt-rolo .ct em{background:#ffe677;padding:0 3px;margin-left:-3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dt-rolo small{margin-left:auto;color:var(--cinza);font-size:13px;white-space:nowrap}
+.dt-rolo .ev b{font-weight:700;color:var(--azul)}
+.dt-rolo .nota{font-size:13px;line-height:1.4;margin:5px 0 0}
+.dt-tudo{align-self:flex-start;padding:10px 0 14px;font-size:15px}
+
+/* A régua */
+.dt-regua{position:absolute;left:0;right:0;top:0;height:48px;background:#fff;border-bottom:1.4px solid var(--azul);cursor:ew-resize;touch-action:none}
+.dt-regua>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:block}
+.dt-regua .tk{stroke:var(--azul);stroke-width:1;fill:none;opacity:.55}
+.dt-regua .num{font:700 15px var(--tit);fill:var(--azul);text-anchor:middle;font-variant-numeric:lining-nums}
+.dt-regua .hoje{text-anchor:end;font:700 13px var(--corpo)}
+.dt-regua .ep{font:12.5px var(--corpo);fill:var(--cinza)}.dt-regua .ep.abo{fill:#b3203a;stroke:none}
+.dt-area .dv{stroke:#8ea8d6;stroke-width:1;fill:none}.dt-area path.abo{stroke:var(--margem);stroke-width:1;fill:none}
+.dt-svg path.abo{opacity:.42}.dt-svg .dv{opacity:.8}
+.dt-pega{position:absolute;left:0;top:17px;height:31px;padding:0 12px;background:var(--marca);display:grid;place-items:center;cursor:grab;clip-path:polygon(0 4%,100% 0,98% 100%,2% 97%);touch-action:none}
+.dt-pega::before{content:"";position:absolute;inset:-12px -14px 0}
+.dt-pega b{font:700 24px/1 var(--tit);color:var(--capa);font-variant-numeric:lining-nums}
+.dt-pega.pegando{cursor:grabbing}.dt-pega:focus-visible{clip-path:none;outline:3px solid var(--capa);outline-offset:0}
+.dt-pega.fora{opacity:.72}
+
+/* O papel */
+.imperio{fill:#f5f8fd}.dt-svg .gr{stroke:#e9eff9;stroke-width:1;fill:none}.fimH{stroke:var(--azul);stroke-width:1.2;fill:none}
+.pautaD{stroke:var(--pauta);stroke-width:1;fill:none}
+.anoD{fill:var(--marca);opacity:.58}
+.vidaD rect{fill:var(--c);opacity:.3}
+
+/* As vidas */
+:where(#palcoDatas,.legenda) .firme{fill:var(--t)}:where(#palcoDatas,.legenda) .talvez{fill:var(--c)}:where(#palcoDatas,.legenda) .solta{fill:var(--t);opacity:.5}
+.tique{stroke:var(--t);stroke-width:1.8;fill:none}
+.fl.pista .firme,.fl.pista .solta,.pistaL{stroke:var(--t);stroke-width:1;opacity:1}
+.fl.pista .talvez{fill:#fff;stroke:var(--t);stroke-width:1;stroke-dasharray:3 2.5}
+.fl.irmao .firme{fill:var(--t);opacity:.62}
+.m-papel{fill:var(--f);stroke:#fff;stroke-width:3;paint-order:stroke}
+.m-fato{fill:#fff;stroke:var(--f);stroke-width:1.9}
+.m-duvida{fill:var(--c);stroke:var(--f);stroke-width:1.4}
+.m-cita{fill:#fff;stroke:var(--f);stroke-width:1.5}.m-citaP{fill:var(--c);stroke:var(--f);stroke-width:1.5}
+.viva{fill:var(--t)}
+.anelD{fill:none;stroke:var(--capa);stroke-width:2;pointer-events:none}
+.fioD{stroke:var(--f);stroke-width:1.5;fill:none}.fioD.fraco{stroke-dasharray:3 3}.noD{fill:#fff;stroke:var(--f);stroke-width:1.8}
+.rotD text{font-family:var(--corpo);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.rotD .nm{font-weight:700;fill:var(--f)}.rotD .an{fill:var(--cinza)}
+.setaD{fill:none;stroke:var(--f);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rotD.irmao .nm{font-weight:400}.rotD.pista .nm{font-style:italic;font-weight:400}
+.rotD .grifo{fill:#ffe677;opacity:0}.rotD .meio{stroke:#ffd21f;stroke-width:3;opacity:0;fill:none}
+.rotD.certo .grifo,.rotD.talv .meio{opacity:1}.rotD.certo .nm{stroke:none}
+.rotD:focus{outline:none;box-shadow:none}.rotD:focus-visible .grifo{opacity:1;stroke:var(--capa);stroke-width:2.4}
+.foco .fl,.foco .rotD{opacity:.24}.foco .fl.aceso,.foco .rotD.aceso{opacity:1}
+.rotD.alvo .nm{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+/* Títulos dos ramos e quem não tem data */
+.dt-html{position:absolute;left:0;top:0;right:0;pointer-events:none}
+.dt-html>*{position:absolute;left:0}
+.dt-cab{top:0;right:0;height:38px;display:flex;align-items:baseline;gap:12px;padding:9px 0 0 12px}.dt-cab.presa{background:linear-gradient(#fff 82%,#fff0)}
+.dt-cab h3{font:700 21px/1 var(--tit);color:var(--f);white-space:nowrap}.dt-cab span{font-size:13.5px;color:var(--cinza);white-space:nowrap}
+.dt-sem{background:#fff;border-top:1px solid var(--pauta);border-bottom:1px solid var(--pauta);padding:8px 14px 10px 12px}
+.dt-sem .tt{font-size:13.5px;color:var(--cinza)}
+.dt-sem ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:3px}.dt-sem ul+.tt{margin-top:7px}
+.dt-sem li{line-height:1.35;font-size:14px}.dt-sem small{display:block;color:var(--cinza);font-size:13px}
+.dt-sem button{pointer-events:auto;color:var(--f);display:inline-flex;align-items:center;gap:7px}.dt-sem button:hover b,.dt-sem .mi button:hover{text-decoration:underline;text-underline-offset:3px}
+.dt-sem .mi{gap:2px 18px}
+
+/* A trilha na beira: onde se está entre os ramos */
+.dt-trilho{position:absolute;width:9px;cursor:pointer;touch-action:none}
+.dt-trilho::before{content:"";position:absolute;inset:0 -4px 0 -6px}
+.dt-trilho i{position:absolute;left:2.5px;width:4px;background:var(--c);border-top:2px solid #fff;border-bottom:2px solid #fff}
+.dt-trilho b{position:absolute;left:0;top:0;width:9px;border:1.6px solid var(--capa);border-radius:3px;background:#ffd21f55}
+
+/* Dica */
+#dica .dt-l{margin-top:5px}#dica .dt-l em{display:block;font-style:normal;font-weight:700;color:#ffe677}
+#dica .dt-p{opacity:.88;font-size:13px;margin-top:2px}#dica .dt-a{margin-top:6px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+
+/* Controles e legenda */
+.dt-ramo{display:flex;align-items:center;gap:8px}.dt-ramo select{height:36px;max-width:216px;color:var(--azul)}
+.amL{width:46px;height:18px;flex:none;display:block}
+@media (min-width:760px){
+  body[data-modo=datas] .legenda{top:auto;right:0;bottom:0;left:var(--dtL);padding:0 14px;border-radius:0;background:#fff;border-top:1px solid var(--pauta);font-size:13.5px}
+  body[data-modo=datas].com-painel .legenda{right:470px}
+  @media (max-width:1700px){body[data-modo=datas].com-painel .legenda{display:none}}
+  body[data-modo=datas] .legenda:not([open]){left:auto;border-left:1px solid var(--pauta)}
+  body[data-modo=datas] .legenda summary{margin:0;padding:5px 0}
+  body[data-modo=datas] .legenda[open] summary{float:left;margin-right:20px;padding:6px 0}
+  .dt-leg{display:grid;grid-template-columns:repeat(4,max-content);gap:0 26px;padding:3px 0}.dt-leg li{gap:7px}
+}
+@media (max-width:1300px) and (min-width:760px){:root{--dtL:252px}.dt-num{font-size:78px;min-width:172px}
+  body[data-modo=datas] .controles{top:64px;left:22px}body[data-modo=datas] .quadro{top:112px}}
+@media (max-width:759px){
+  .dt-area{left:0}
+  .dt-lei{top:auto;width:auto;right:0;padding:8px 12px 8px;border-right:0;border-top:2px solid var(--margem);z-index:3;max-height:72%}
+  .dt-cima{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+  .dt-anoG{margin:0 0 0 -8px}.dt-num{font-size:42px;min-width:92px}.dt-anoG button{width:30px;height:46px}
+  .dt-ct{font-size:15.5px;padding:0;margin:0;line-height:1.25}.dt-ct small{display:none}
+  .dt-cima{grid-template-columns:auto minmax(0,1fr) auto}.dt-ct{grid-column:2/4}
+  .dt-1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;grid-column:1/3;font-size:13.5px;line-height:1.3;color:var(--cinza)}
+  .dt-mais{display:block;grid-column:3;height:40px;padding:0 12px;color:var(--azul);border:1px solid #9fb3d9;border-radius:4px;font-size:15px}
+  .dt-rolo,.dt-tudo{display:none}.aberta .dt-rolo,.aberta .dt-tudo{display:block}.aberta .dt-ct small{display:block;font-size:13.5px}.aberta .dt-1{visibility:hidden;max-height:36px}
+  .dt-rolo button{min-height:34px;align-items:center}.dt-tudo{padding:12px 0 6px}
+  .dt-regua{height:46px}.dt-pega{height:30px;top:16px;padding:0 9px}.dt-pega b{font-size:21px}
+  .dt-cab h3{font-size:19px}.dt-cab span{display:none}
+  .dt-ramo span{display:none}.dt-ramo select{height:34px;max-width:166px;font-size:14px}.ctlV{gap:8px}
+  .dt-sem button{min-height:32px}.dt-trilho{width:5px;pointer-events:none}.dt-trilho i{left:1px;width:3px}.dt-trilho b{width:5px;border-width:1px}
+  body[data-modo=datas] .zoom{bottom:calc(100% + 116px)}body[data-modo=datas].dt-aberta .zoom{display:none}body[data-modo=datas] .legenda[open]{z-index:23}
+  body[data-modo=datas] .controles>.seg{order:-2}body[data-modo=datas] #bPistas{order:-1}
+}

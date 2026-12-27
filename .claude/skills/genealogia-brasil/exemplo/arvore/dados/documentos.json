@@ -1,0 +1,374 @@
+{
+ "documentos": [
+  {
+   "slug": "batismo-1868-manuel",
+   "titulo": "Batismo de Manuel Jequitibá",
+   "data": "20/09/1868",
+   "ano": 1868,
+   "tipo": "batismo",
+   "lugar": "ouro-preto",
+   "foto": null,
+   "link": null,
+   "transcricao": "Aos vinte de Setembro de mil oitocentos e sessenta e oito, baptizei solemnemente a Manuel, filho legitimo de Ignacio Jequitibá e de [rasgado].\nForam padrinhos o Alferes Honório Pau-Brasil e Thereza Gameleira.",
+   "explicacao": "Exemplo inventado. O padre anotou o nome do pai. O nome da mãe ficou num pedaço rasgado da página.",
+   "papeis": [
+    {
+     "pos": 16,
+     "papel": "o batizado"
+    },
+    {
+     "pos": 32,
+     "papel": "pai"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "batismo-1899-joaquim",
+   "titulo": "Batismo de Joaquim Jequitibá",
+   "data": "24/12/1899",
+   "ano": 1899,
+   "tipo": "batismo",
+   "lugar": "juiz-de-fora",
+   "foto": null,
+   "link": null,
+   "transcricao": "Aos vinte e quatro de Dezembro de mil oitocentos e noventa e nove, baptizei a Joaquim, nascido a doze de Novembro, filho de Manuel Jequitibá, natural de Ouro Preto, e de Firmina.",
+   "explicacao": "Exemplo inventado. Diz que o pai era natural de Ouro Preto. Foi assim que achamos o batismo dele.",
+   "papeis": [
+    {
+     "pos": 8,
+     "papel": "o batizado"
+    },
+    {
+     "pos": 16,
+     "papel": "pai"
+    },
+    {
+     "pos": 17,
+     "papel": "mãe, só com o primeiro nome"
+    },
+    {
+     "nome": "Alípio Pau-Brasil",
+     "papel": "padrinho"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "chegada-1908-familia-aroeira",
+   "titulo": "Lista de chegada da família Aroeira",
+   "data": "18/09/1908",
+   "ano": 1908,
+   "tipo": "imigração",
+   "lugar": "caxias-do-sul",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. A lista diz a cidade de onde saíram, a idade de cada um e para onde iam.",
+   "papeis": [
+    {
+     "pos": 28,
+     "papel": "chefe da família, 38 anos, marceneiro"
+    },
+    {
+     "pos": 14,
+     "papel": "filho, 10 anos"
+    },
+    {
+     "nome": "Gema Aroeira",
+     "papel": "mulher, 34 anos"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "carta-1909-guido",
+   "titulo": "Carta de Guido Aroeira ao irmão",
+   "data": "10/01/1909",
+   "ano": 1909,
+   "tipo": "carta",
+   "lugar": "caxias-do-sul",
+   "foto": null,
+   "link": null,
+   "transcricao": "Caro irmão, chegamos com saúde. A terra é boa e a madeira é muita. O Lucas já me ajuda na oficina. Manda dizer se a mãe melhorou.",
+   "explicacao": "Exemplo inventado. Hoje a carta está guardada com Clara, a bisneta. Ela mostrou o papel a Renato, que fez a cópia.",
+   "papeis": [
+    {
+     "pos": 28,
+     "papel": "quem escreve"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "jornal-1925-evaristo",
+   "titulo": "Notícia da nomeação de Evaristo Sabiá",
+   "data": "02/08/1925",
+   "ano": 1925,
+   "tipo": "jornal",
+   "lugar": "manaus",
+   "foto": null,
+   "link": null,
+   "transcricao": "Foi nomeado telegraphista da estação desta cidade o sr. Evaristo Sabiá.",
+   "explicacao": "Exemplo inventado. Uma nota de três linhas, na parte das nomeações.",
+   "papeis": [
+    {
+     "pos": 12,
+     "papel": "o nomeado"
+    }
+   ],
+   "lido": "jornal"
+  },
+  {
+   "slug": "casamento-1926-joaquim-e-benedita",
+   "titulo": "Casamento de Joaquim Jequitibá e Benedita Jatobá",
+   "data": "06/02/1926",
+   "ano": 1926,
+   "tipo": "casamento",
+   "lugar": "campinas",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. É o papel que liga Benedita ao pai português.",
+   "papeis": [
+    {
+     "pos": 8,
+     "papel": "o noivo"
+    },
+    {
+     "pos": 9,
+     "papel": "a noiva"
+    },
+    {
+     "pos": 16,
+     "papel": "pai do noivo"
+    },
+    {
+     "pos": 18,
+     "papel": "pai da noiva e testemunha"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "casamento-1927-lucas-e-ofelia",
+   "titulo": "Casamento de Lucas Aroeira e Ofélia Araucária",
+   "data": "22/10/1927",
+   "ano": 1927,
+   "tipo": "casamento",
+   "lugar": "caxias-do-sul",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. O noivo assinou Luca, e o escrivão escreveu Lucas.",
+   "papeis": [
+    {
+     "pos": 14,
+     "papel": "o noivo"
+    },
+    {
+     "pos": 15,
+     "papel": "a noiva"
+    },
+    {
+     "pos": 28,
+     "papel": "pai do noivo"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "batismo-1928-nestor",
+   "titulo": "Batismo de Nestor Sabiá",
+   "data": "15/08/1928",
+   "ano": 1928,
+   "tipo": "batismo",
+   "lugar": "manaus",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. Diz os nomes dos pais e o dia em que ele nasceu.",
+   "papeis": [
+    {
+     "pos": 6,
+     "papel": "o batizado"
+    },
+    {
+     "pos": 12,
+     "papel": "pai"
+    },
+    {
+     "pos": 13,
+     "papel": "mãe"
+    }
+   ],
+   "lido": "resumo"
+  },
+  {
+   "slug": "jornal-1934-oficina",
+   "titulo": "Anúncio da oficina gráfica de Joaquim",
+   "data": "03/06/1934",
+   "ano": 1934,
+   "tipo": "jornal",
+   "lugar": "sao-paulo",
+   "foto": null,
+   "link": null,
+   "transcricao": "Typographia Jequitibá. Cartões, convites e livros de contas. Serviço rápido e limpo.",
+   "explicacao": "Exemplo inventado. Um anúncio pequeno, com o endereço da oficina.",
+   "papeis": [
+    {
+     "pos": 8,
+     "papel": "dono da oficina"
+    }
+   ],
+   "lido": "jornal"
+  },
+  {
+   "slug": "nascimento-1935-dalva",
+   "titulo": "Nascimento de Dalva Ipê",
+   "data": "25/09/1935",
+   "ano": 1935,
+   "tipo": "nascimento",
+   "lugar": "curitiba",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. O registro também diz o nome do pai. Ele não aparece aqui porque a família dele pediu.",
+   "papeis": [
+    {
+     "pos": 5,
+     "papel": "a registrada"
+    },
+    {
+     "pos": 11,
+     "papel": "mãe"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "casamento-1956-otavio-e-dalva",
+   "titulo": "Casamento de Otávio Jequitibá e Dalva Ipê",
+   "data": "19/05/1956",
+   "ano": 1956,
+   "tipo": "casamento",
+   "lugar": "curitiba",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. Traz os nomes dos pais do noivo e da mãe da noiva.",
+   "papeis": [
+    {
+     "pos": 4,
+     "papel": "o noivo"
+    },
+    {
+     "pos": 5,
+     "papel": "a noiva"
+    },
+    {
+     "pos": 8,
+     "papel": "pai do noivo"
+    },
+    {
+     "pos": 9,
+     "papel": "mãe do noivo"
+    },
+    {
+     "pos": 11,
+     "papel": "mãe da noiva"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "nascimento-1958-filho-de-otavio",
+   "titulo": "Nascimento de Renato Jequitibá",
+   "data": "07/10/1958",
+   "ano": 1958,
+   "tipo": "certidão",
+   "lugar": "sao-paulo",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. O registrado está vivo. Por isso o papel dele neste documento não aparece na página.",
+   "papeis": [
+    {
+     "pos": 2,
+     "papel": "o registrado"
+    },
+    {
+     "pos": 4,
+     "papel": "pai"
+    },
+    {
+     "pos": 5,
+     "papel": "mãe"
+    }
+   ],
+   "lido": "foto"
+  },
+  {
+   "slug": "inventario-1966-lucas",
+   "titulo": "Inventário de Lucas Aroeira",
+   "data": "30/11/1966",
+   "ano": 1966,
+   "tipo": "inventário",
+   "lugar": "caxias-do-sul",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. A lista dos herdeiros diz os nomes dos três filhos.",
+   "papeis": [
+    {
+     "pos": 14,
+     "papel": "o falecido"
+    },
+    {
+     "pos": 15,
+     "papel": "viúva"
+    },
+    {
+     "pos": 7,
+     "papel": "filha"
+    }
+   ],
+   "lido": "resumo"
+  },
+  {
+   "slug": "obito-1999-nestor",
+   "titulo": "Óbito de Nestor Sabiá",
+   "data": "18/04/1999",
+   "ano": 1999,
+   "tipo": "óbito",
+   "lugar": "sao-paulo",
+   "foto": null,
+   "link": null,
+   "transcricao": null,
+   "explicacao": "Exemplo inventado. A certidão diz que ele deixou viúva e uma filha.",
+   "papeis": [
+    {
+     "pos": 6,
+     "papel": "o falecido"
+    },
+    {
+     "pos": 7,
+     "papel": "viúva"
+    },
+    {
+     "pos": 12,
+     "papel": "pai, já falecido"
+    },
+    {
+     "pos": 13,
+     "papel": "mãe, já falecida"
+    },
+    {
+     "pos": 3,
+     "papel": "filha, quem declarou"
+    }
+   ],
+   "lido": "foto"
+  }
+ ]
+}

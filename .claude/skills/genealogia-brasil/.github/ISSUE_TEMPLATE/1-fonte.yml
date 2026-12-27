@@ -1,0 +1,29 @@
+name: Fonte nova ou link quebrado
+description: Um arquivo, jornal, livro ou base que ajuda a pesquisar
+title: "Fonte: "
+labels: ["fonte"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não escreva nome nem dado de nenhuma família.** Esta página é pública."
+  - type: input
+    id: endereco
+    attributes: { label: Nome e endereço }
+    validations: { required: true }
+  - type: textarea
+    id: serve
+    attributes: { label: Para que serve, description: "O que dá para achar ali e em que caso ajuda. Se o link quebrou, diga o que aparece." }
+    validations: { required: true }
+  - type: input
+    id: cobre
+    attributes: { label: Lugar e anos que cobre }
+  - type: textarea
+    id: como
+    attributes: { label: Como se usa, description: "Busca por nome, só índice ou só imagem? É grátis? Pede código?" }
+  - type: dropdown
+    id: testou
+    attributes: { label: Você testou?, options: ["Sim, pesquisei nela", "Só abri", "Só ouvi falar", "O link do guia quebrou"] }
+    validations: { required: true }
+  - type: textarea
+    id: resultado
+    attributes: { label: O que você procurou e o que voltou, description: "Sem o nome da pessoa: \"procurei um nome que sei que está lá e voltou\"." }

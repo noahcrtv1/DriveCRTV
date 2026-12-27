@@ -1,0 +1,26 @@
+name: Método ou dica
+description: Um jeito de pesquisar que deu certo (ou deu errado)
+title: "Método: "
+labels: ["método"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não escreva nome nem dado de nenhuma família.** Explique para quem não viu a sua pesquisa, com exemplo inventado."
+  - type: textarea
+    id: serve
+    attributes: { label: O que é e para que serve, description: "Que problema resolve e em que hora da pesquisa." }
+    validations: { required: true }
+  - type: textarea
+    id: metodo
+    attributes: { label: "Como fazer, passo a passo", description: "Com o endereço e o nome exato do botão ou do campo." }
+    validations: { required: true }
+  - type: textarea
+    id: exemplo
+    attributes: { label: Um exemplo inventado }
+  - type: textarea
+    id: resultado
+    attributes: { label: O que você testou e o que voltou, description: "Não testou? Escreva \"não testei\"." }
+    validations: { required: true }
+  - type: textarea
+    id: quando
+    attributes: { label: Quando engana ou não funciona }

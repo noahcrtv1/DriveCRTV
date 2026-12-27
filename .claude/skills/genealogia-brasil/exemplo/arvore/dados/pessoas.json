@@ -1,0 +1,1123 @@
+{
+ "pessoas": [
+  {
+   "pos": 1,
+   "nome": "Clara Sabiá Jequitibá",
+   "sexo": "F",
+   "vivo": true
+  },
+  {
+   "pos": 2,
+   "nome": "Renato Jequitibá",
+   "sexo": "M",
+   "vivo": true
+  },
+  {
+   "pos": 3,
+   "nome": "Lúcia Sabiá",
+   "sexo": "F",
+   "vivo": true
+  },
+  {
+   "pos": 4,
+   "id": null,
+   "nome": "Otávio Jequitibá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "14/03/1931, em São Paulo",
+    "ano": 1931,
+    "lugar": "sao-paulo"
+   },
+   "morte": {
+    "texto": "02/08/2004, em São Paulo",
+    "ano": 2004,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1931 a 2004",
+   "nivel": "certo",
+   "passo": {
+    "filho_pos": 2,
+    "por_que": "É o pai de Renato. A família conhece, e o registro de nascimento do filho confirma.",
+    "contra": null,
+    "falta": "Guardar uma foto da certidão de casamento.",
+    "docs": [
+     "nascimento-1958-filho-de-otavio"
+    ]
+   },
+   "historia": [
+    "Otávio foi tipógrafo em São Paulo por quarenta anos. Contava que aprendeu a ler juntando letras de chumbo na oficina do pai.",
+    "Casou com Dalva Ipê em Curitiba, em 1956, e voltou com ela para São Paulo."
+   ],
+   "fatos": [
+    {
+     "ano": 1931,
+     "data": "14/03/1931",
+     "texto": "Nasce em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    },
+    {
+     "ano": 1956,
+     "data": "19/05/1956",
+     "texto": "Casa com Dalva Ipê.",
+     "lugar": "curitiba",
+     "docs": [
+      "casamento-1956-otavio-e-dalva"
+     ]
+    },
+    {
+     "ano": 2004,
+     "data": "02/08/2004",
+     "texto": "Morre em São Paulo, aos 73 anos.",
+     "lugar": "sao-paulo",
+     "docs": []
+    }
+   ],
+   "irmaos": [
+    {
+     "nome": "Zulmira Jequitibá",
+     "sexo": "F",
+     "anos": "1928 a 2001",
+     "nivel": "certo",
+     "filhos": [
+      {
+       "nome": "Marcos Andiroba",
+       "sexo": "M",
+       "vivo": true
+      },
+      {
+       "nome": "Sílvia Andiroba",
+       "sexo": "F",
+       "anos": "1955 a 2019"
+      }
+     ],
+     "nota": "Foi costureira."
+    },
+    {
+     "nome": "Hélio Jequitibá",
+     "sexo": "M",
+     "anos": "1937 a 2010",
+     "nivel": "certo"
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 5,
+   "id": null,
+   "nome": "Dalva Ipê",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "21/09/1935, em Curitiba",
+    "ano": 1935,
+    "lugar": "curitiba"
+   },
+   "morte": {
+    "texto": "11/12/2011, em São Paulo",
+    "ano": 2011,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1935 a 2011",
+   "nivel": "certo",
+   "passo": {
+    "filho_pos": 2,
+    "por_que": "É a mãe de Renato. A família conhece.",
+    "contra": null,
+    "falta": "Guardar uma foto da certidão de casamento.",
+    "docs": [
+     "casamento-1956-otavio-e-dalva"
+    ]
+   },
+   "historia": [
+    "Dalva nasceu em Curitiba e foi professora primária. A família do pai dela pediu para não ser pesquisada, e por isso essa parte da árvore fica em branco."
+   ],
+   "fatos": [
+    {
+     "ano": 1935,
+     "data": "21/09/1935",
+     "texto": "Nasce em Curitiba.",
+     "lugar": "curitiba",
+     "docs": [
+      "nascimento-1935-dalva"
+     ]
+    },
+    {
+     "ano": 1956,
+     "data": "19/05/1956",
+     "texto": "Casa com Otávio Jequitibá.",
+     "lugar": "curitiba",
+     "docs": [
+      "casamento-1956-otavio-e-dalva"
+     ]
+    },
+    {
+     "ano": 2011,
+     "data": "11/12/2011",
+     "texto": "Morre em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 6,
+   "id": null,
+   "nome": "Nestor Sabiá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "30/06/1928, em Manaus",
+    "ano": 1928,
+    "lugar": "manaus"
+   },
+   "morte": {
+    "texto": "17/04/1999, em São Paulo",
+    "ano": 1999,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1928 a 1999",
+   "nivel": "certo",
+   "passo": {
+    "filho_pos": 3,
+    "por_que": "É o pai de Lúcia. A família conhece.",
+    "contra": null,
+    "falta": "Achar o registro de casamento, que deve estar em São Paulo.",
+    "docs": []
+   },
+   "historia": [
+    "Nestor nasceu em Manaus, cresceu no Recife e chegou a São Paulo aos 24 anos, para trabalhar na estrada de ferro."
+   ],
+   "fatos": [
+    {
+     "ano": 1928,
+     "data": "30/06/1928",
+     "texto": "Nasce em Manaus.",
+     "lugar": "manaus",
+     "docs": [
+      "batismo-1928-nestor"
+     ]
+    },
+    {
+     "ano": 1952,
+     "data": null,
+     "texto": "Vai para São Paulo, segundo a família.",
+     "lugar": "sao-paulo",
+     "docs": []
+    },
+    {
+     "ano": 1999,
+     "data": "17/04/1999",
+     "texto": "Morre em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": [
+      "obito-1999-nestor"
+     ]
+    }
+   ],
+   "irmaos": [
+    {
+     "nome": "Ondina Sabiá",
+     "sexo": "F",
+     "anos": "1926 a 1998",
+     "nivel": "certo"
+    },
+    {
+     "nome": "Edgar Sabiá",
+     "sexo": "M",
+     "anos": "1931, morreu bebê",
+     "nivel": "certo"
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 7,
+   "id": null,
+   "nome": "Iracema Aroeira",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "05/02/1933, em Caxias do Sul",
+    "ano": 1933,
+    "lugar": "caxias-do-sul"
+   },
+   "morte": {
+    "texto": "23/01/2015, em São Paulo",
+    "ano": 2015,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1933 a 2015",
+   "nivel": "certo",
+   "passo": {
+    "filho_pos": 3,
+    "por_que": "É a mãe de Lúcia. A família conhece.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "obito-1999-nestor"
+    ]
+   },
+   "historia": [
+    "Iracema cresceu entre parreiras e falava o dialeto dos avós. Foi ela quem guardou a carta do avô Guido, que hoje está com a neta."
+   ],
+   "fatos": [
+    {
+     "ano": 1933,
+     "data": "05/02/1933",
+     "texto": "Nasce em Caxias do Sul.",
+     "lugar": "caxias-do-sul",
+     "docs": []
+    },
+    {
+     "ano": 1954,
+     "data": null,
+     "texto": "Casa com Nestor Sabiá, em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    },
+    {
+     "ano": 2015,
+     "data": "23/01/2015",
+     "texto": "Morre em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    }
+   ],
+   "irmaos": [
+    {
+     "nome": "Teresa Aroeira",
+     "sexo": "F",
+     "anos": "1929 a 2008",
+     "nivel": "certo"
+    },
+    {
+     "nome": "Guerino Aroeira",
+     "sexo": "M",
+     "anos": "1936 a 1994",
+     "nivel": "certo"
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 8,
+   "id": null,
+   "nome": "Joaquim Jequitibá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "12/11/1899, em Juiz de Fora",
+    "ano": 1899,
+    "lugar": "juiz-de-fora"
+   },
+   "morte": {
+    "texto": "08/07/1968, em São Paulo",
+    "ano": 1968,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1899 a 1968",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 4,
+    "por_que": "O registro de casamento de Otávio, de 1956, diz o nome do pai: Joaquim Jequitibá, tipógrafo.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "casamento-1956-otavio-e-dalva"
+    ]
+   },
+   "historia": [
+    "Joaquim saiu de Juiz de Fora por volta de 1920 e montou uma pequena oficina gráfica em São Paulo."
+   ],
+   "fatos": [
+    {
+     "ano": 1899,
+     "data": "24/12/1899",
+     "texto": "É batizado em Juiz de Fora.",
+     "lugar": "juiz-de-fora",
+     "docs": [
+      "batismo-1899-joaquim"
+     ]
+    },
+    {
+     "ano": 1926,
+     "data": "06/02/1926",
+     "texto": "Casa com Benedita Jatobá.",
+     "lugar": "campinas",
+     "docs": [
+      "casamento-1926-joaquim-e-benedita"
+     ]
+    },
+    {
+     "ano": 1934,
+     "data": "03/06/1934",
+     "texto": "Abre a oficina gráfica, segundo um anúncio de jornal.",
+     "lugar": "sao-paulo",
+     "docs": [
+      "jornal-1934-oficina"
+     ]
+    },
+    {
+     "ano": 1968,
+     "data": "08/07/1968",
+     "texto": "Morre em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    }
+   ],
+   "irmaos": [
+    {
+     "nome": "Alípio Jequitibá",
+     "sexo": "M",
+     "anos": "1896 a 1950",
+     "nivel": "provado"
+    },
+    {
+     "nome": "Noêmia Jequitibá",
+     "sexo": "F",
+     "anos": "nasceu em 1909",
+     "nivel": "provavel",
+     "lado": "pai",
+     "par": "Eulália Pitanga",
+     "nota": "Era filha do segundo casamento do pai. Já tinha morrido em 1970."
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 9,
+   "id": null,
+   "nome": "Benedita Jatobá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "16/07/1904, em Campinas",
+    "ano": 1904,
+    "lugar": "campinas"
+   },
+   "morte": {
+    "texto": "29/09/1979, em São Paulo",
+    "ano": 1979,
+    "lugar": "sao-paulo"
+   },
+   "anos": "1904 a 1979",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 4,
+    "por_que": "Aparece como mãe no registro de casamento de Otávio, de 1956.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "casamento-1956-otavio-e-dalva"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1904,
+     "data": "16/07/1904",
+     "texto": "Nasce em Campinas.",
+     "lugar": "campinas",
+     "docs": []
+    },
+    {
+     "ano": 1926,
+     "data": "06/02/1926",
+     "texto": "Casa com Joaquim Jequitibá.",
+     "lugar": "campinas",
+     "docs": [
+      "casamento-1926-joaquim-e-benedita"
+     ]
+    },
+    {
+     "ano": 1979,
+     "data": "29/09/1979",
+     "texto": "Morre em São Paulo.",
+     "lugar": "sao-paulo",
+     "docs": []
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 11,
+   "id": null,
+   "nome": "Jandira Curió",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "1910, em Curitiba",
+    "ano": 1910,
+    "lugar": "curitiba"
+   },
+   "morte": {
+    "texto": "1990, em Curitiba",
+    "ano": 1990,
+    "lugar": "curitiba"
+   },
+   "anos": "1910 a 1990",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 5,
+    "por_que": "O registro de nascimento de Dalva, de 1935, diz o nome da mãe.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "nascimento-1935-dalva"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1935,
+     "data": "25/09/1935",
+     "texto": "Aparece como mãe no registro de Dalva.",
+     "lugar": "curitiba",
+     "docs": [
+      "nascimento-1935-dalva"
+     ]
+    }
+   ],
+   "duvidas": [
+    "Ainda não sabemos os nomes dos pais dela."
+   ],
+   "alerta": null
+  },
+  {
+   "pos": 12,
+   "id": null,
+   "nome": "Evaristo Sabiá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "1896, no Recife",
+    "ano": 1896,
+    "lugar": "recife"
+   },
+   "morte": {
+    "texto": "14/10/1961, no Recife",
+    "ano": 1961,
+    "lugar": "recife"
+   },
+   "anos": "1896 a 1961",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 6,
+    "por_que": "O batismo de Nestor, de 1928, diz que ele é filho de Evaristo Sabiá e Olívia Imbuia.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "batismo-1928-nestor"
+    ]
+   },
+   "historia": [
+    "Evaristo foi telegrafista. Passou alguns anos em Manaus e lá conheceu Olívia."
+   ],
+   "fatos": [
+    {
+     "ano": 1925,
+     "data": "02/08/1925",
+     "texto": "É nomeado telegrafista em Manaus.",
+     "lugar": "manaus",
+     "docs": [
+      "jornal-1925-evaristo"
+     ]
+    },
+    {
+     "ano": 1928,
+     "data": "15/08/1928",
+     "texto": "Batiza o filho Nestor.",
+     "lugar": "manaus",
+     "docs": [
+      "batismo-1928-nestor"
+     ]
+    },
+    {
+     "ano": 1932,
+     "data": null,
+     "texto": "Volta para o Recife com a família.",
+     "lugar": "recife",
+     "docs": []
+    },
+    {
+     "ano": 1961,
+     "data": "14/10/1961",
+     "texto": "Morre no Recife.",
+     "lugar": "recife",
+     "docs": []
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 13,
+   "id": null,
+   "nome": "Olívia Imbuia",
+   "titulo": null,
+   "outros_nomes": [
+    "Olívia Embuia"
+   ],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "por volta de 1901",
+    "ano": 1901,
+    "lugar": "manaus"
+   },
+   "morte": {
+    "texto": "1975, no Recife",
+    "ano": 1975,
+    "lugar": "recife"
+   },
+   "anos": "cerca de 1901 a 1975",
+   "nivel": "provavel",
+   "passo": {
+    "filho_pos": 6,
+    "por_que": "O batismo de Nestor traz o nome Olívia Imbuia, e a idade combina com a mulher que morreu no Recife em 1975.",
+    "contra": "Outra Olívia Imbuia aparece em Manaus na mesma época.",
+    "falta": "O registro de óbito de 1975, que deve dizer os nomes dos filhos.",
+    "docs": [
+     "batismo-1928-nestor"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1928,
+     "data": "15/08/1928",
+     "texto": "Batiza o filho Nestor.",
+     "lugar": "manaus",
+     "docs": [
+      "batismo-1928-nestor"
+     ]
+    }
+   ],
+   "duvidas": [
+    "Pode haver duas mulheres com o mesmo nome em Manaus."
+   ],
+   "alerta": null
+  },
+  {
+   "pos": 14,
+   "id": null,
+   "nome": "Lucas Aroeira",
+   "titulo": null,
+   "outros_nomes": [
+    "Luca Aroeira"
+   ],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "09/04/1898, em Vicenza, na Itália",
+    "ano": 1898,
+    "lugar": "vicenza"
+   },
+   "morte": {
+    "texto": "27/08/1966, em Caxias do Sul",
+    "ano": 1966,
+    "lugar": "caxias-do-sul"
+   },
+   "anos": "1898 a 1966",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 7,
+    "por_que": "O registro de casamento de 1927 e a lista de filhos no inventário dele dizem que Iracema era filha.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "casamento-1927-lucas-e-ofelia",
+     "inventario-1966-lucas"
+    ]
+   },
+   "historia": [
+    "Lucas chegou ao Brasil com dez anos. A viagem dele está contada na história desta página."
+   ],
+   "fatos": [
+    {
+     "ano": 1898,
+     "data": "09/04/1898",
+     "texto": "Nasce em Vicenza.",
+     "lugar": "vicenza",
+     "docs": []
+    },
+    {
+     "ano": 1908,
+     "data": "18/09/1908",
+     "texto": "Está na lista de chegada de um navio, com os pais.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "chegada-1908-familia-aroeira"
+     ]
+    },
+    {
+     "ano": 1927,
+     "data": "22/10/1927",
+     "texto": "Casa com Ofélia Araucária.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "casamento-1927-lucas-e-ofelia"
+     ]
+    },
+    {
+     "ano": 1966,
+     "data": "27/08/1966",
+     "texto": "Morre em Caxias do Sul.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "inventario-1966-lucas"
+     ]
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 15,
+   "id": null,
+   "nome": "Ofélia Araucária",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "1903, em Caxias do Sul",
+    "ano": 1903,
+    "lugar": "caxias-do-sul"
+   },
+   "morte": {
+    "texto": "1988, em Caxias do Sul",
+    "ano": 1988,
+    "lugar": "caxias-do-sul"
+   },
+   "anos": "1903 a 1988",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 7,
+    "por_que": "Está no registro de casamento de 1927 e no inventário de Lucas, como viúva e mãe de Iracema.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "casamento-1927-lucas-e-ofelia",
+     "inventario-1966-lucas"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1927,
+     "data": "22/10/1927",
+     "texto": "Casa com Lucas Aroeira.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "casamento-1927-lucas-e-ofelia"
+     ]
+    }
+   ],
+   "duvidas": [
+    "A família conta que os pais dela vieram de Curitiba. Falta um papel."
+   ],
+   "alerta": null
+  },
+  {
+   "pos": 16,
+   "id": null,
+   "nome": "Manuel Jequitibá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "batizado em 20/09/1868, em Ouro Preto",
+    "ano": 1868,
+    "lugar": "ouro-preto"
+   },
+   "morte": {
+    "texto": "1931, em Juiz de Fora",
+    "ano": 1931,
+    "lugar": "juiz-de-fora"
+   },
+   "anos": "1868 a 1931",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 8,
+    "por_que": "O batismo de Joaquim, de 1899, diz o nome do pai e a terra dele.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "batismo-1899-joaquim"
+    ]
+   },
+   "historia": [
+    "Manuel era ferreiro. Casou duas vezes."
+   ],
+   "fatos": [
+    {
+     "ano": 1868,
+     "data": "20/09/1868",
+     "texto": "É batizado em Ouro Preto.",
+     "lugar": "ouro-preto",
+     "docs": [
+      "batismo-1868-manuel"
+     ]
+    },
+    {
+     "ano": 1899,
+     "data": "24/12/1899",
+     "texto": "Batiza o filho Joaquim.",
+     "lugar": "juiz-de-fora",
+     "docs": [
+      "batismo-1899-joaquim"
+     ]
+    }
+   ],
+   "pares": [
+    {
+     "nome": "Eulália Pitanga",
+     "sexo": "F",
+     "nivel": "provavel",
+     "anos": "morreu em 1941",
+     "por_que": "A família conta que Manuel ficou viúvo e casou de novo. Um batismo de 1909 parece ser da filha deles.",
+     "falta": "O registro do segundo casamento."
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 17,
+   "id": null,
+   "nome": "Firmina Bem-te-vi",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "por volta de 1873",
+    "ano": 1873,
+    "lugar": null
+   },
+   "morte": {
+    "texto": "antes de 1907",
+    "ano": 1906,
+    "lugar": null
+   },
+   "anos": "cerca de 1873 a cerca de 1906",
+   "nivel": "provavel",
+   "passo": {
+    "filho_pos": 8,
+    "por_que": "O batismo de Joaquim diz só Firmina, sem sobrenome. A família lembra o sobrenome Bem-te-vi.",
+    "contra": "Nenhum papel lido traz o nome inteiro.",
+    "falta": "O registro de casamento com Manuel, por volta de 1895, em Juiz de Fora ou em Ouro Preto.",
+    "docs": [
+     "batismo-1899-joaquim"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1899,
+     "data": "24/12/1899",
+     "texto": "Batiza o filho Joaquim.",
+     "lugar": "juiz-de-fora",
+     "docs": [
+      "batismo-1899-joaquim"
+     ]
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 18,
+   "id": null,
+   "nome": "Gaspar Jatobá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "1870, em Guimarães, em Portugal",
+    "ano": 1870,
+    "lugar": "guimaraes"
+   },
+   "morte": {
+    "texto": "1939, em Campinas",
+    "ano": 1939,
+    "lugar": "campinas"
+   },
+   "anos": "1870 a 1939",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 9,
+    "por_que": "O casamento de Benedita, de 1926, diz que ela era filha de Gaspar Jatobá, natural de Portugal.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "casamento-1926-joaquim-e-benedita"
+    ]
+   },
+   "historia": [
+    "Gaspar veio de Portugal ainda moço e trabalhou numa fazenda de café perto de Campinas."
+   ],
+   "fatos": [
+    {
+     "ano": 1926,
+     "data": "06/02/1926",
+     "texto": "É testemunha no casamento da filha.",
+     "lugar": "campinas",
+     "docs": [
+      "casamento-1926-joaquim-e-benedita"
+     ]
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 19,
+   "id": null,
+   "nome": "Carolina Cambuci",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": {
+    "texto": "cerca de 1878",
+    "ano": 1878,
+    "lugar": null
+   },
+   "morte": {
+    "texto": "1950, segundo a família",
+    "ano": 1950,
+    "lugar": "campinas"
+   },
+   "anos": "cerca de 1878 a 1950",
+   "nivel": "familia",
+   "passo": {
+    "filho_pos": 9,
+    "por_que": "Uma sobrinha lembrou o nome dela. Ainda não achamos registro.",
+    "contra": null,
+    "falta": "O batismo de Benedita, de 1904, em Campinas.",
+    "docs": []
+   },
+   "historia": [],
+   "fatos": [],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 24,
+   "id": null,
+   "nome": "Justino Sabiá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": null,
+   "morte": null,
+   "anos": null,
+   "nivel": "familia",
+   "passo": {
+    "filho_pos": 12,
+    "por_que": "O nome estava numa árvore escrita à mão por Ondina, irmã de Nestor.",
+    "contra": null,
+    "falta": "O batismo de Evaristo, por volta de 1896, no Recife.",
+    "docs": []
+   },
+   "historia": [],
+   "fatos": [],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 28,
+   "id": null,
+   "nome": "Guido Aroeira",
+   "titulo": null,
+   "outros_nomes": [
+    "Guidone Aroeira"
+   ],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "por volta de 1870, em Vicenza",
+    "ano": 1870,
+    "lugar": "vicenza"
+   },
+   "morte": {
+    "texto": "1935, em Caxias do Sul",
+    "ano": 1935,
+    "lugar": "caxias-do-sul"
+   },
+   "anos": "cerca de 1870 a 1935",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 14,
+    "por_que": "A lista de chegada de 1908 traz a família inteira: pai, mãe e filhos, com as idades.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "chegada-1908-familia-aroeira"
+    ]
+   },
+   "historia": [
+    "Guido era marceneiro. Escreveu uma carta para o irmão que ficou em Vicenza, e a cópia sobreviveu."
+   ],
+   "fatos": [
+    {
+     "ano": 1908,
+     "data": "18/09/1908",
+     "texto": "Está na lista de chegada de um navio, com a mulher e os filhos.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "chegada-1908-familia-aroeira"
+     ]
+    },
+    {
+     "ano": 1909,
+     "data": "10/01/1909",
+     "texto": "Escreve uma carta para o irmão.",
+     "lugar": "caxias-do-sul",
+     "docs": [
+      "carta-1909-guido"
+     ]
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 32,
+   "id": null,
+   "nome": "Inácio Jequitibá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "cerca de 1835",
+    "ano": 1835,
+    "lugar": null
+   },
+   "morte": null,
+   "anos": "casado em 1868",
+   "nivel": "provado",
+   "passo": {
+    "filho_pos": 16,
+    "por_que": "O batismo de Manuel, de 1868, diz que ele era filho de Inácio Jequitibá.",
+    "contra": null,
+    "falta": null,
+    "docs": [
+     "batismo-1868-manuel"
+    ]
+   },
+   "historia": [],
+   "fatos": [
+    {
+     "ano": 1868,
+     "data": "20/09/1868",
+     "texto": "Batiza o filho Manuel.",
+     "lugar": "ouro-preto",
+     "docs": [
+      "batismo-1868-manuel"
+     ]
+    }
+   ],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 33,
+   "id": null,
+   "nome": "Rita Angico",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "F",
+   "nasc": null,
+   "morte": null,
+   "anos": null,
+   "nivel": "familia",
+   "passo": {
+    "filho_pos": 16,
+    "por_que": "O batismo de Manuel está rasgado no lugar do nome da mãe. A família diz que era Rita Angico.",
+    "contra": "A página rasgada não ajuda nem desmente.",
+    "falta": "O casamento de Inácio, antes de 1868, em Ouro Preto.",
+    "docs": [
+     "batismo-1868-manuel"
+    ]
+   },
+   "historia": [],
+   "fatos": [],
+   "duvidas": [],
+   "alerta": null
+  },
+  {
+   "pos": 36,
+   "id": null,
+   "nome": "Domingos Jatobá",
+   "titulo": null,
+   "outros_nomes": [],
+   "vivo": false,
+   "sexo": "M",
+   "nasc": {
+    "texto": "cerca de 1842",
+    "ano": 1842,
+    "lugar": "guimaraes"
+   },
+   "morte": {
+    "texto": "1901",
+    "ano": 1901,
+    "lugar": "guimaraes"
+   },
+   "anos": "cerca de 1842 a 1901",
+   "nivel": "pista",
+   "passo": {
+    "filho_pos": 18,
+    "por_que": "Há um Domingos Jatobá em Guimarães, na idade certa, com um filho chamado Gaspar.",
+    "contra": "O nome Gaspar era comum, e a freguesia não combina.",
+    "falta": "O batismo de Gaspar, de 1870, em Guimarães.",
+    "docs": []
+   },
+   "historia": [],
+   "fatos": [],
+   "duvidas": [],
+   "alerta": null
+  }
+ ],
+ "descartados": [
+  {
+   "nome": "Raul Jatobá",
+   "papel": "pai de Gaspar",
+   "situacao": "nome trocado",
+   "motivo": "O índice do site trocou uma letra. Na foto do original está outro sobrenome.",
+   "docs": []
+  }
+ ]
+}

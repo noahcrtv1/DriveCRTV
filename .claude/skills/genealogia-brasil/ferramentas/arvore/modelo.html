@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>/*TITULO*/</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0z' fill='%2317336f'/%3E%3Cpath d='M16 4v22' stroke='%23d5304b' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="topo">
+  <h1><button type="button" id="bInicio" title="Voltar para a árvore">/*TITULO*/</button></h1>
+  <div class="topo-acoes">
+    <button type="button" class="bt" id="bBuscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 18 18"/></svg><span>Buscar</span><kbd id="tecla">Ctrl K</kbd></button>
+    <button type="button" class="bt" id="bVivos" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10s3-5.5 8.5-5.5S18.5 10 18.5 10s-3 5.5-8.5 5.5S1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.4"/><path class="risco" d="M3 17 17 3"/></svg><span>Esconder vivos</span></button>
+  </div>
+</header>
+
+<main id="principal">
+  <section id="aba-arvore" aria-label="Árvore">
+    <div class="quadro" id="quadro">
+      <svg id="svgLeque" role="group" aria-label="Árvore em leque. Use as setas para andar e Enter para abrir a pessoa."></svg>
+      <svg id="svgArvore" role="group" aria-label="Árvore em caixas. Use as setas para andar, Enter para abrir a pessoa e espaço para abrir ou fechar o ramo." hidden></svg>
+      <div id="palcoDatas" class="palcoV" hidden></div>
+      <div id="palcoMapa" class="palcoV" hidden></div>
+    </div>
+    <div class="controles" id="controles">
+      <div class="seg" role="group" aria-label="Jeito de ver">
+        <button type="button" data-modo="leque" aria-pressed="true">Leque</button><button type="button" data-modo="arvore" aria-pressed="false">Árvore</button><button type="button" data-modo="datas" aria-pressed="false">Datas</button><button type="button" data-modo="mapa" aria-pressed="false">Mapa</button>
+      </div>
+      <div class="passos" id="ctlLeque" data-ctl="leque" role="group" aria-label="Quantas gerações mostrar">
+        <button type="button" id="gMenos" aria-label="Menos gerações">&minus;</button><output id="gNum" aria-live="polite"></output><button type="button" id="gMais" aria-label="Mais gerações">+</button><button type="button" id="gTodas">Todas</button>
+      </div>
+      <div class="passos" id="ctlArvore" data-ctl="arvore" role="group" aria-label="Abrir e fechar ramos" hidden>
+        <button type="button" id="aAbrir">Abrir tudo</button><button type="button" id="aFechar">Fechar tudo</button>
+      </div>
+      <div class="ctlV" id="ctlDatas" data-ctl="datas" hidden></div>
+      <div class="ctlV" id="ctlMapa" data-ctl="mapa" hidden></div>
+      <button type="button" class="chave" id="bIrmaos" role="switch" aria-checked="true" hidden><i aria-hidden="true"></i><span class="lg">Mostrar irmãos</span><span class="cu">Irmãos</span></button>
+      <button type="button" class="chave" id="bPistas" role="switch" aria-checked="true"><i aria-hidden="true"></i><span class="lg">Mostrar pistas</span><span class="cu">Pistas</span></button>
+    </div>
+    <details class="legenda" id="legenda" open><summary>Legenda</summary><div id="legendaCorpo"></div></details>
+    <div class="mapinha" id="mapinha" hidden><svg id="svgMapinha" role="img" aria-label="Mapinha. Clique para pular para outra parte da árvore."></svg></div>
+  </section>
+  <section id="aba-historias" class="pagina" hidden aria-label="Histórias"></section>
+  <section id="aba-duvidas" class="pagina" hidden aria-label="Dúvidas"></section>
+  <section id="aba-documentos" class="pagina" hidden aria-label="Documentos"></section>
+  <section id="aba-tempo" class="pagina" hidden aria-label="Ano a ano"></section>
+  <section id="aba-resumo" class="pagina" hidden aria-label="Resumo"></section>
+</main>
+
+<aside id="painel" hidden aria-label="Pessoa"></aside>
+
+<nav class="faixa" aria-label="Partes da página">
+  <div class="abas" id="abas">
+    <button type="button" data-aba="arvore" aria-current="page">Árvore</button>
+    <button type="button" data-aba="historias">Histórias</button>
+    <button type="button" data-aba="duvidas">Dúvidas</button>
+    <button type="button" data-aba="documentos">Documentos</button>
+    <button type="button" data-aba="tempo">Ano a ano</button>
+    <button type="button" data-aba="resumo">Resumo</button>
+  </div>
+  <div class="zoom" id="zoom" role="group" aria-label="Zoom">
+    <button type="button" id="zMenos" aria-label="Diminuir">&minus;</button><button type="button" id="zMais" aria-label="Aumentar">+</button><button type="button" id="zTudo">Tudo</button><button type="button" id="zCheia" aria-label="Tela cheia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+  </div>
+</nav>
+
+<dialog id="busca" aria-label="Buscar por nome">
+  <div class="busca-topo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 18 18"/></svg><input id="buscaTexto" type="text" autocomplete="off" spellcheck="false" placeholder="Nome de uma pessoa ou de um papel" aria-label="Nome de uma pessoa ou de um papel" role="combobox" aria-expanded="true" aria-controls="buscaLista"><button type="button" id="buscaFecha">Fechar</button></div>
+  <div id="buscaLista" role="listbox" aria-label="Resultados"></div>
+</dialog>
+<dialog id="visor" aria-label="Documento aberto"></dialog>
+<div id="dica" role="tooltip" hidden></div>
+<noscript>Esta página precisa de JavaScript ligado para desenhar a árvore.</noscript>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

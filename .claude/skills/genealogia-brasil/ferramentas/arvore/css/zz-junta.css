@@ -1,0 +1,9 @@
+/* Acertos que valem para mais de uma tela. Entra por último. */
+@media (max-width:759px){
+  .controles .seg{order:0}.controles #bPistas{order:1}.controles [data-ctl]{order:2}.controles #bIrmaos{order:3}
+  body[data-modo=arvore] .legenda{right:8px}
+  body[data-modo=mapa] .legenda,body[data-modo=mapa] .legenda[open]{top:98px;right:8px;border:0;background:none;padding:0 6px}
+  body[data-modo=mapa] #legendaCorpo{right:0;top:calc(100% + 34px)}
+  body[data-modo=arvore] .legenda[open]{border:0;background:none;padding:0 6px}
+  body[data-modo=arvore] .legenda[open] #legendaCorpo{position:absolute;right:0;top:calc(100% + 8px);width:max-content;background:#fff;border:1px solid #9fb3d9;border-radius:4px;padding:8px 14px 10px}
+}
